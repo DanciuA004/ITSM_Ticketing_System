@@ -1,0 +1,37 @@
+# Ignore Visual Studio user and build files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Ignore build output directories
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]emp/
+
+# Ignore common compiled files
+*.exe
+*.dll
+*.pdb
+*.cache
+*.obj
+*.log
+
+# Ignore NuGet packages
+*.nupkg
+packages/
+*.snupkg
+
+# Ignore backup and temporary files
+*.tmp
+*.bak
+*.old
+*.swp
+~$*
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+desktop.ini
