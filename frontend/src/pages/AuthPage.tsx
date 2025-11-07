@@ -3,8 +3,10 @@ import TextField from '../components/TextField'
 import PasswordField from '../components/PasswordField'
 import Tabs from '../components/Tabs'
 
-
-export default function AuthPage() {
+/* set a payload 'onAuth' that can be safely called whenever 
+    notifications are needed and want to be observed.
+    specifically used to notify when login succeeds. */
+export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }) {
     // Reacting state check to see which 'page' is active
     const [tab, setTab] = useState(0)
 
@@ -20,6 +22,9 @@ export default function AuthPage() {
     const [regPass, setRegPass] = useState('')
     const [regConfirm, setRegConfirm] = useState('')
     const [regErr, setRegErr] = useState<{ name?: string; email?: string; password?: string; confirm?: string }>({})
+
+    // server message state setup
+    const [serverMsg, setServerMsg] = useState<string | null>(null);
 
     function validateLogin() {
         // temp error container
@@ -53,6 +58,30 @@ export default function AuthPage() {
         return Object.keys(e).length === 0
     }
 
+    async function login() {
+        // upon validateLogin being successful, sends POST request to login API
+        if (!validateLogin()) return;
+        const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: logEmail, password: logPass })
+        });
+
+        // parses response body as JSON
+        const data = await res.json().catch(() => ({}));
+
+        // errors for 'bad' HTML login responses
+        if (!res.ok) {
+            setLogErr({ ...logErr }); // keep error fields
+            (window as any).lastError = data; // debug hook
+            setServerMsg(data.message || data.error || 'Login failed');
+            return;
+        }
+        if (data.token) localStorage.setItem('auth_token', data.token); // stores token
+        setServerMsg(null); // clear previous errors
+        onAuth?.(data); // notifies parent on success
+    }
+
     return (
         <div>
             {/* Tabs component displays buttons ("Log in" | "Register") 
@@ -60,7 +89,7 @@ export default function AuthPage() {
             <Tabs index={tab} setIndex={setTab} />
 
             {tab === 0 ? ( // 0 Show former, 1 show latter
-                <form onSubmit={(e) => { e.preventDefault(); validateLogin() }}>
+                <form onSubmit={(e) => { e.preventDefault(); login() }}>
                     {/* preventDefault stops the browser from reloading the page and attempting to handle submit's itself. 
                     Let's us handle scenarios with our own logic; validateLogin in this scenario. */}
 
@@ -70,6 +99,14 @@ export default function AuthPage() {
 
                     <PasswordField id="login-password" label="Password" value={logPass} onChange={setLogPass} />
                         {logErr.password && <p>{logErr.password}</p>}
+
+
+                    {/* render server side errors */}
+                    {serverMsg && (
+                        <p role="alert" aria-live="polite">
+                            {serverMsg}
+                        </p>
+                    )}
 
                     <button type="submit">Submit Sign in</button>
                 </form>
