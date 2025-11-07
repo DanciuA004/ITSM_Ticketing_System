@@ -11,31 +11,45 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
     const [priority, setPriority] = useState<'P1' | 'P2' | 'P3'>('P3');
     const [category, setCategory] = useState('');
     const [email, setEmail] = useState('');
+    const emailRegex = /[^@\s]+@[^@\s]+\.[^@\s]+/i;
+    const [err, setErr] = useState<{ title?: string; description?: string; email?: string }>({});
+
+    // ensures fields are not empty/incorrect
+    function validate() {
+        const e: typeof err = {};
+        if (!title.trim()) e.title = 'Title is required';
+        if (!description.trim()) e.description = 'Description is required';
+        if (!email) e.email = 'Contact email is required';
+        else if (!emailRegex.test(email)) e.email = 'Enter a valid email';
+        setErr(e);
+        return Object.keys(e).length === 0;
+    }
+
+    // decides format after validation
+    function handleSubmit(ev: React.FormEvent) {
+        ev.preventDefault();
+        if (!validate()) return;
+        onCreate?.({ title, description, type, priority, category, email });
+    }
 
 
     return (
-        <form onSubmit={(e) => e.preventDefault()}>
+        <form onSubmit={handleSubmit}>
             {/* reusable input for the ticket title */}
-            <TextField id="t-title" label="Title" value={title} onChange={setTitle} />
+            <TextField id="t-title" label="Title" value={title} onChange={setTitle} ariaInvalid={!!err.title} />
+            {err.title && <p role="alert">{err.title}</p>}
 
             {/* multi line area for description */}
             <div>
                 <label htmlFor="t-desc">Description</label>
-                <textarea
-                    id="t-desc"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                />
+                <textarea id="t-desc" value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!err.description} />
+                {err.description && <p role="alert">{err.description}</p>}
             </div>
 
             {/* dropdown for ticket type (Incident / Request) */}
             <div>
                 <label htmlFor="t-type">Type</label>
-                <select
-                    id="t-type"
-                    value={type}
-                    onChange={(e) => setType(e.target.value as any)}
-                >
+                <select id="t-type" value={type} onChange={(e) => setType(e.target.value as any)}>
                     <option>Incident</option>
                     <option>Request</option>
                 </select>
@@ -44,26 +58,20 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
             {/* dropdown for ticket priority (P1–P3) */}
             <div>
                 <label htmlFor="t-priority">Priority</label>
-                <select
-                    id="t-priority"
-                    value={priority}
-                    onChange={(e) => setPriority(e.target.value as any)}
-                >
+                <select id="t-priority" value={priority} onChange={(e) => setPriority(e.target.value as any)}>
                     <option>P1</option>
                     <option>P2</option>
                     <option>P3</option>
                 </select>
             </div>
 
-            {/* reusable input for Category */}
+            {/* reusable input for Category & Contact Email */}
             <TextField id="t-category" label="Category" value={category} onChange={setCategory} />
-
-            {/* reusable input for Contact Email */}
-            <TextField id="t-email" label="Contact Email" value={email} onChange={setEmail} />
+            <TextField id="t-email" label="Contact Email" value={email} onChange={setEmail} ariaInvalid={!!err.email} />
+            {err.email && <p role="alert">{err.email}</p>}
 
             {/* submit button*/}
             <button type="submit">Create Ticket</button>
         </form>
     );
-
 }
