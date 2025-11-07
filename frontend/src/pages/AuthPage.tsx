@@ -5,10 +5,14 @@ import Tabs from '../components/Tabs'
 
 
 export default function AuthPage() {
+    // Reacting state check to see which 'page' is active
     const [tab, setTab] = useState(0)
     return (
         <div>
+            {/* Tabs component displays buttons ("Log in" | "Register") 
+                allows switching between them */}
             <Tabs index={tab} setIndex={setTab} />
+
             {tab === 0 ? ( // 0 Show former, 1 show latter
                 <form>
                     <TextField id="login-email" label="Email" value="" />
