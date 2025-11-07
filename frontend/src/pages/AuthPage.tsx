@@ -82,6 +82,30 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
         onAuth?.(data); // notifies parent on success
     }
 
+    async function register() {
+        // upon validateLogin being successful, sends POST request to login API
+        if (!validateRegister()) return;
+        const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: regName, email: regEmail, password: regPass, confirm: regConfirm })
+        });
+
+        // parses response body as JSON
+        const data = await res.json().catch(() => ({}));
+
+        // errors for 'bad' HTML login responses
+        if (!res.ok) {
+            setLogErr({ ...logErr }); // keep error fields
+            (window as any).lastError = data; // debug hook
+            setServerMsg(data.message || data.error || 'Login failed');
+            return;
+        }
+        if (data.token) localStorage.setItem('auth_token', data.token); // stores token
+        setServerMsg(null); // clear previous errors
+        onAuth?.(data); // notifies parent on success
+    }
+
     return (
         <div>
             {/* Tabs component displays buttons ("Log in" | "Register") 
@@ -112,7 +136,7 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
                 </form>
             ) :
             (
-                <form onSubmit={(e) => { e.preventDefault(); validateRegister() }}>
+                <form onSubmit={(e) => { e.preventDefault(); register() }}>
                         {/* similar concept to above */}
                     <TextField id="reg-name" label="Full name" value={regName} onChange={setRegName} />
                         {regErr.name && <p>{regErr.name}</p>}
@@ -125,6 +149,14 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
 
                     <PasswordField id="reg-confirm" label="Confirm password" value={regConfirm} onChange={setRegConfirm} />
                         {regErr.confirm && <p>{regErr.confirm}</p>}
+
+
+                    {/* render server side errors */}
+                    {serverMsg && (
+                        <p role="alert" aria-live="polite">
+                            {serverMsg}
+                        </p>
+                    )}
 
                     <button type="submit">Create account</button>
                 </form>
