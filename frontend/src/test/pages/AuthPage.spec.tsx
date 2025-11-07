@@ -65,4 +65,43 @@ describe('AuthPage', () => {
         await user.click(screen.getByRole('button', { name: /create account/i }))
         expect(screen.getByText(/passwords do not match/i)).toBeInTheDocument()
     })
+
+    it('posts to /auth/login and stores token on success', async () => {
+        // start session with userEvent
+        const user = userEvent.setup()
+
+        /* vi (via Vitest) is a global mock utility object. 
+            fn makes a mock function. Does nothing by default but records when/how it's called */
+        const onAuth = vi.fn()
+        /* mocks network response; thinks server replied { token, user } with 200. 
+            Watches real fetch function but allows intercepting/control. */
+        const fetchMock = vi.spyOn(global, 'fetch' as any)
+        fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ token: 't0k3n', user: { id: 1 } }), { status: 200 }))
+
+        // simulates entering details and logging in
+        render(<AuthPage onAuth={onAuth as any} />)
+        await user.type(screen.getByLabelText(/email/i), 'a@b.com')
+        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
+        await user.click(screen.getByRole('button', { name: /submit sign in/i }))
+
+        // simulates successful login and storing success token
+        expect(fetchMock).toHaveBeenCalledWith('/api/auth/login', expect.any(Object))
+        expect(localStorage.getItem('auth_token')).toBe('t0k3n')
+        expect(onAuth).toHaveBeenCalled()
+    })
+
+
+    it('shows server error on failed login', async () => {
+        const user = userEvent.setup()
+        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(new Response(JSON.stringify({ error: 'Invalid' }), { status: 401 }))
+
+
+        render(<AuthPage />)
+        await user.type(screen.getByLabelText(/email/i), 'a@b.com')
+        await user.type(screen.getByLabelText(/^password$/i), 'bad')
+        await user.click(screen.getByRole('button', { name: /submit sign in/i }))
+
+        // simulates error message for incorrect login
+        expect(await screen.findByText(/invalid/i)).toBeInTheDocument()
+    })
 })
