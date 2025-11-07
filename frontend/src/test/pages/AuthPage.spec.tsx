@@ -1,6 +1,18 @@
 ﻿import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AuthPage from '../../pages/AuthPage'
+import { vi } from 'vitest';
+
+// prevent router  methods being considered for these tests
+vi.mock('../../components/NavButton', () => ({
+    default: (props: any) => <button data-to={props.to}>{props.label}</button>,
+}));
+
+beforeEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+});
+
 
 
 describe('AuthPage', () => {
