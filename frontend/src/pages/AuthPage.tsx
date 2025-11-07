@@ -7,6 +7,20 @@ import Tabs from '../components/Tabs'
 export default function AuthPage() {
     // Reacting state check to see which 'page' is active
     const [tab, setTab] = useState(0)
+
+    // login state setup
+    const [logEmail, setLogEmail] = useState('')
+    const [logPass, setLlogPass] = useState('')
+    const [logErr, setLogErr] = useState<{ email?: string; password?: string }>({})
+
+
+    // register state setup 
+    const [regName, setRegName] = useState('')
+    const [regEmail, setRegEmail] = useState('')
+    const [regPass, setRegPass] = useState('')
+    const [regConfirm, setRegConfirm] = useState('')
+    const [regErr, setRegErr] = useState<{ name?: string; email?: string; password?: string; confirm?: string }>({})
+
     return (
         <div>
             {/* Tabs component displays buttons ("Log in" | "Register") 
