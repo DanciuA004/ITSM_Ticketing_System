@@ -104,4 +104,60 @@ describe('AuthPage', () => {
         // simulates error message for incorrect login
         expect(await screen.findByText(/invalid/i)).toBeInTheDocument()
     })
+
+    it('posts to /auth/register and stores token on success', async () => {
+        const user = userEvent.setup();
+        const onAuth = vi.fn();
+        const fetchMock = vi
+            .spyOn(global, 'fetch' as any)
+            .mockResolvedValueOnce(
+                new Response(JSON.stringify({ token: 't0k3n', user: { id: 1 } }), { status: 200 })
+            );
+
+        render(<AuthPage onAuth={onAuth as any} />);
+
+        // switch to register tab
+        await user.click(screen.getByRole('button', { name: /register/i }));
+
+        // simulates successful register
+        await user.type(screen.getByLabelText(/full name/i), 'bob');
+        await user.type(screen.getByLabelText(/email/i), 'a@b.com');
+        await user.type(screen.getByLabelText(/^password$/i), 'secret123');
+        await user.type(screen.getByLabelText(/^confirm password$/i), 'secret123');
+
+        await user.click(screen.getByRole('button', { name: /create account/i }));
+
+        // expects POST request
+        expect(fetchMock).toHaveBeenCalledWith(
+            expect.stringMatching(/\/auth\/register$/),
+            expect.objectContaining({ method: 'POST' })
+        );
+
+        // expects successful token
+        expect(localStorage.getItem('auth_token')).toBe('t0k3n');
+        await waitFor(() => expect(onAuth).toHaveBeenCalled());
+    });
+
+    it('shows server error on failed register', async () => {
+        const user = userEvent.setup();
+        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(
+            new Response(JSON.stringify({ error: 'Invalid' }), { status: 401 })
+        );
+
+        render(<AuthPage />);
+
+        // Switch to Register tab
+        await user.click(screen.getByRole('button', { name: /register/i }));
+
+        await user.type(screen.getByLabelText(/full name/i), 'bob');
+        await user.type(screen.getByLabelText(/email/i), 'a@b.com');
+        await user.type(screen.getByLabelText(/^password$/i), 'secret123');
+        await user.type(screen.getByLabelText(/^confirm password$/i), 'secret123');
+
+        await user.click(screen.getByRole('button', { name: /create account/i }));
+
+        // expects error message for invalid register
+        expect(await screen.findByText(/invalid/i)).toBeInTheDocument();
+    });
+
 })
