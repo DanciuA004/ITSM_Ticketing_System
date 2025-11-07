@@ -36,6 +36,23 @@ export default function AuthPage() {
         return Object.keys(txt).length === 0
     }
 
+    function validateRegister() {
+        // temp error container
+        const txt: any = {}
+
+        // fill container with error messages
+        if (!regName) txt.name = 'Name is required'
+        if (!regEmail) txt.email = 'Email is required'
+        if (!regPass) txt.password = 'Password is required'
+        if (regConfirm !== regPass) txt.confirm = 'Passwords do not match'
+
+        // retain error messages
+        setRegErr(txt)
+
+        // return 0 if no errors, 1 otherwise
+        return Object.keys(txt).length === 0
+    }
+
     return (
         <div>
             {/* Tabs component displays buttons ("Log in" | "Register") 
