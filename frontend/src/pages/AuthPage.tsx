@@ -21,6 +21,21 @@ export default function AuthPage() {
     const [regConfirm, setRegConfirm] = useState('')
     const [regErr, setRegErr] = useState<{ name?: string; email?: string; password?: string; confirm?: string }>({})
 
+    function validateLogin() {
+        // temp error container
+        const txt: any = {}
+
+        // fill container with error messages
+        if (!logEmail) txt.email = 'Email is required'
+        if (!logPass) txt.password = 'Password is required'
+
+        // retain error messages
+        setLogErr(txt)
+
+        // return 0 if no errors, 1 otherwise
+        return Object.keys(txt).length === 0
+    }
+
     return (
         <div>
             {/* Tabs component displays buttons ("Log in" | "Register") 
