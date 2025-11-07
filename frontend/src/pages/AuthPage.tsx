@@ -10,7 +10,7 @@ export default function AuthPage() {
 
     // login state setup
     const [logEmail, setLogEmail] = useState('')
-    const [logPass, setLlogPass] = useState('')
+    const [logPass, setLogPass] = useState('')
     const [logErr, setLogErr] = useState<{ email?: string; password?: string }>({})
 
 
@@ -23,34 +23,34 @@ export default function AuthPage() {
 
     function validateLogin() {
         // temp error container
-        const txt: any = {}
+        const e: any = {}
 
         // fill container with error messages
-        if (!logEmail) txt.email = 'Email is required'
-        if (!logPass) txt.password = 'Password is required'
+        if (!logEmail) e.email = 'Email is required'
+        if (!logPass) e.password = 'Password is required'
 
         // retain error messages
-        setLogErr(txt)
+        setLogErr(e)
 
         // return 0 if no errors, 1 otherwise
-        return Object.keys(txt).length === 0
+        return Object.keys(e).length === 0
     }
 
     function validateRegister() {
         // temp error container
-        const txt: any = {}
+        const e: any = {}
 
         // fill container with error messages
-        if (!regName) txt.name = 'Name is required'
-        if (!regEmail) txt.email = 'Email is required'
-        if (!regPass) txt.password = 'Password is required'
-        if (regConfirm !== regPass) txt.confirm = 'Passwords do not match'
+        if (!regName) e.name = 'Name is required'
+        if (!regEmail) e.email = 'Email is required'
+        if (!regPass) e.password = 'Password is required'
+        if (regConfirm !== regPass) e.confirm = 'Passwords do not match'
 
         // retain error messages
-        setRegErr(txt)
+        setRegErr(e)
 
         // return 0 if no errors, 1 otherwise
-        return Object.keys(txt).length === 0
+        return Object.keys(e).length === 0
     }
 
     return (
@@ -60,17 +60,36 @@ export default function AuthPage() {
             <Tabs index={tab} setIndex={setTab} />
 
             {tab === 0 ? ( // 0 Show former, 1 show latter
-                <form>
-                    <TextField id="login-email" label="Email" value="" />
-                    <PasswordField id="login-password" label="Password" value="" />
+                <form onSubmit={(e) => { e.preventDefault(); validateLogin() }}>
+                    {/* preventDefault stops the browser from reloading the page and attempting to handle submit's itself. 
+                    Let's us handle scenarios with our own logic; validateLogin in this scenario. */}
+
+                    <TextField id="login-email" label="Email" value={logEmail} onChange={setLogEmail} />
+                    {/* If there's an email error message in state, display it below the field */}
+                        {logErr.email && <p>{logErr.email}</p>}
+
+                    <PasswordField id="login-password" label="Password" value={logPass} onChange={setLogPass} />
+                        {logErr.password && <p>{logErr.password}</p>}
+
+                    <button type="submit">Submit Sign in</button>
                 </form>
             ) :
             (
-                <form>
-                    <TextField id="reg-name" label="Full name" value="" />
-                    <TextField id="reg-email" label="Email" value="" />
-                    <PasswordField id="reg-password" label="Password" value="" />
-                    <PasswordField id="reg-confirm" label="Confirm password" value="" />
+                <form onSubmit={(e) => { e.preventDefault(); validateRegister() }}>
+                        {/* similar concept to above */}
+                    <TextField id="reg-name" label="Full name" value={regName} onChange={setRegName} />
+                        {regErr.name && <p>{regErr.name}</p>}
+
+                    <TextField id="reg-email" label="Email" value={regEmail} onChange={setRegEmail} />
+                        {regErr.email && <p>{regErr.email}</p>}
+
+                    <PasswordField id="reg-password" label="Password" value={regPass} onChange={setRegPass} />
+                        {regErr.password && <p>{regErr.password}</p>}
+
+                    <PasswordField id="reg-confirm" label="Confirm password" value={regConfirm} onChange={setRegConfirm} />
+                        {regErr.confirm && <p>{regErr.confirm}</p>}
+
+                    <button type="submit">Create account</button>
                 </form>
             )}
         </div>
