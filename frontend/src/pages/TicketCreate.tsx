@@ -13,6 +13,8 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
     const [email, setEmail] = useState('');
     const emailRegex = /[^@\s]+@[^@\s]+\.[^@\s]+/i;
     const [err, setErr] = useState<{ title?: string; description?: string; email?: string }>({});
+    const [submitting, setSubmitting] = useState(false);
+    const [serverMsg, setServerMsg] = useState<string | null>(null);
 
     // ensures fields are not empty/incorrect
     function validate() {
@@ -25,13 +27,27 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
         return Object.keys(e).length === 0;
     }
 
+    async function submitToServer(payload: any) {
+        setSubmitting(true);
+        const res = await fetch('/api/tickets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({} as any));
+        setSubmitting(false);
+        if (!res.ok) { setServerMsg(data.message || data.error || 'Could not create ticket'); return; }
+        onCreate?.({ ...payload, ...data });
+    }
+
     // decides format after validation
     function handleSubmit(ev: React.FormEvent) {
         ev.preventDefault();
         if (!validate()) return;
-        onCreate?.({ title, description, type, priority, category, email });
+        // onCreate? now replaced with custom server-side submission & response handling.
+        setServerMsg(null);
+        submitToServer({ title, description, type, priority, category, email });
     }
-
 
     return (
         <form onSubmit={handleSubmit}>
@@ -71,7 +87,10 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
             {err.email && <p role="alert">{err.email}</p>}
 
             {/* submit button*/}
-            <button type="submit">Create Ticket</button>
+            {serverMsg && <p role="alert">{serverMsg}</p>}
+            <button type="submit" disabled={submitting}>
+                {submitting ? 'Creating…' : 'Create Ticket'}
+            </button>
         </form>
     );
 }
