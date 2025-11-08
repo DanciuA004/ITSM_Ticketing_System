@@ -27,12 +27,17 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
     // server message state setup
     const [serverMsg, setServerMsg] = useState<string | null>(null);
 
+    // email format state setup
+    const emailRegex = /[^@\s]+@[^@\s]+\.[^@\s]+/i;
+
+
     function validateLogin() {
         // temp error container
-        const e: any = {}
+        const e: { email?: string; password?: string } = {};
 
         // fill container with error messages
         if (!logEmail) e.email = 'Email is required'
+        else if (!emailRegex.test(logEmail)) e.email = 'Enter a valid email';
         if (!logPass) e.password = 'Password is required'
 
         // retain error messages
@@ -44,11 +49,12 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
 
     function validateRegister() {
         // temp error container
-        const e: any = {}
+        const e: { name?: string; email?: string; password?: string; confirm?: string } = {};
 
         // fill container with error messages
         if (!regName) e.name = 'Name is required'
         if (!regEmail) e.email = 'Email is required'
+        else if (!emailRegex.test(regEmail)) e.email = 'Enter a valid email';
         if (!regPass) e.password = 'Password is required'
         if (regConfirm !== regPass) e.confirm = 'Passwords do not match'
 
@@ -118,9 +124,9 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
                     {/* preventDefault stops the browser from reloading the page and attempting to handle submit's itself. 
                     Let's us handle scenarios with our own logic; validateLogin in this scenario. */}
 
-                    <TextField id="login-email" label="Email" value={logEmail} onChange={setLogEmail} />
+                    <TextField id="login-email" label="Email" value={logEmail} onChange={setLogEmail} ariaInvalid={!!logErr.email} />
                     {/* If there's an email error message in state, display it below the field */}
-                        {logErr.email && <p>{logErr.email}</p>}
+                        {logErr.email && <p role="alert" aria-live="polite">{logErr.email}</p>}
 
                     <PasswordField id="login-password" label="Password" value={logPass} onChange={setLogPass} />
                         {logErr.password && <p>{logErr.password}</p>}
@@ -142,8 +148,8 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
                     <TextField id="reg-name" label="Full name" value={regName} onChange={setRegName} />
                         {regErr.name && <p>{regErr.name}</p>}
 
-                    <TextField id="reg-email" label="Email" value={regEmail} onChange={setRegEmail} />
-                        {regErr.email && <p>{regErr.email}</p>}
+                    <TextField id="reg-email" label="Email" value={regEmail} onChange={setRegEmail} ariaInvalid={!!regErr.email} />
+                        {regErr.email && <p role="alert" aria-live="polite">{regErr.email}</p>}
 
                     <PasswordField id="reg-password" label="Password" value={regPass} onChange={setRegPass} />
                         {regErr.password && <p>{regErr.password}</p>}
