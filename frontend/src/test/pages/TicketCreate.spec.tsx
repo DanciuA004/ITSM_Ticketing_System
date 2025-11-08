@@ -43,4 +43,37 @@ describe('TicketCreate', () => {
         await user.click(screen.getByRole('button', { name: /create ticket/i }));
         expect(screen.getByText(/enter a valid email/i)).toBeInTheDocument();
     });
+
+    it('posts to /api/tickets and calls onCreate with server payload', async () => {
+        // start session with userEvent
+        const user = userEvent.setup();
+
+        /* vi (via Vitest) is a global mock utility object.
+            fn makes a mock function. Does nothing by default but records when/how it's called */
+        const onCreate = vi.fn();
+        /* mocks network response; thinks server replied { id of 42 } with 201.
+            Watches real fetch function but allows intercepting/control. */
+        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(
+            new Response(JSON.stringify({ id: 42 }), { status: 201 })
+        );
+
+        // simulates entering information and creating a ticket
+        render(<TicketCreate onCreate={onCreate} />);
+        await user.type(screen.getByLabelText(/title/i), 'Printer jammed');
+        await user.type(screen.getByLabelText(/description/i), '3rd floor printer shows E05');
+        await user.selectOptions(screen.getByLabelText(/type/i), 'Incident');
+        await user.selectOptions(screen.getByLabelText(/priority/i), 'P2');
+        await user.type(screen.getByLabelText(/category/i), 'Hardware');
+        await user.type(screen.getByLabelText(/contact email/i), 'user@example.com');
+        await user.click(screen.getByRole('button', { name: /create ticket/i }));
+
+        // simulates successful ticket creation thus POST request to have been dispatched
+        expect(global.fetch).toHaveBeenCalledWith(
+            '/api/tickets',
+            expect.objectContaining({ method: 'POST' })
+        );
+
+        // expects the correct JSON response to have been issued
+        expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ id: 42 }))
+    });
 });
