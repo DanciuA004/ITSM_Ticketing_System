@@ -28,14 +28,23 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
     }
 
     async function submitToServer(payload: any) {
+        // update appropriate flag
         setSubmitting(true);
+
+        // sends POST request to api 
         const res = await fetch('/api/tickets', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
+
+        // parses response body as JSON
         const data = await res.json().catch(() => ({} as any));
+
+        // update appropriate flag
         setSubmitting(false);
+
+        // sets error message for 'bad' responses
         if (!res.ok) { setServerMsg(data.message || data.error || 'Could not create ticket'); return; }
         onCreate?.({ ...payload, ...data });
     }
