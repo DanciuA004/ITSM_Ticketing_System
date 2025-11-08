@@ -59,47 +59,52 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
     }
 
     return (
-        <form onSubmit={handleSubmit}>
-            {/* reusable input for the ticket title */}
-            <TextField id="t-title" label="Title" value={title} onChange={setTitle} ariaInvalid={!!err.title} />
-            {err.title && <p role="alert">{err.title}</p>}
+        <div>
+            <form onSubmit={handleSubmit}>
+                {/* reusable input for the ticket title */}
+                <TextField id="t-title" label="Title" value={title} onChange={setTitle} ariaInvalid={!!err.title} />
+                {err.title && <p role="alert">{err.title}</p>}
 
-            {/* multi line area for description */}
-            <div>
-                <label htmlFor="t-desc">Description</label>
-                <textarea id="t-desc" value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!err.description} />
-                {err.description && <p role="alert">{err.description}</p>}
-            </div>
+                {/* multi line area for description */}
+                <div>
+                    <label htmlFor="t-desc">Description</label>
+                    <textarea id="t-desc" value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!err.description} />
+                    {err.description && <p role="alert">{err.description}</p>}
+                </div>
 
-            {/* dropdown for ticket type (Incident / Request) */}
-            <div>
-                <label htmlFor="t-type">Type</label>
-                <select id="t-type" value={type} onChange={(e) => setType(e.target.value as any)}>
-                    <option>Incident</option>
-                    <option>Request</option>
-                </select>
-            </div>
+                {/* dropdown for ticket type (Incident / Request) */}
+                <div>
+                    <label htmlFor="t-type">Type</label>
+                    <select id="t-type" value={type} onChange={(e) => setType(e.target.value as any)}>
+                        <option>Incident</option>
+                        <option>Request</option>
+                    </select>
+                </div>
 
-            {/* dropdown for ticket priority (P1–P3) */}
-            <div>
-                <label htmlFor="t-priority">Priority</label>
-                <select id="t-priority" value={priority} onChange={(e) => setPriority(e.target.value as any)}>
-                    <option>P1</option>
-                    <option>P2</option>
-                    <option>P3</option>
-                </select>
-            </div>
+                {/* dropdown for ticket priority (P1–P3) */}
+                <div>
+                    <label htmlFor="t-priority">Priority</label>
+                    <select id="t-priority" value={priority} onChange={(e) => setPriority(e.target.value as any)}>
+                        <option>P1</option>
+                        <option>P2</option>
+                        <option>P3</option>
+                    </select>
+                </div>
 
-            {/* reusable input for Category & Contact Email */}
-            <TextField id="t-category" label="Category" value={category} onChange={setCategory} />
-            <TextField id="t-email" label="Contact Email" value={email} onChange={setEmail} ariaInvalid={!!err.email} />
-            {err.email && <p role="alert">{err.email}</p>}
+                {/* reusable input for Category & Contact Email */}
+                <TextField id="t-category" label="Category" value={category} onChange={setCategory} />
+                <TextField id="t-email" label="Contact Email" value={email} onChange={setEmail} ariaInvalid={!!err.email} />
+                {err.email && <p role="alert">{err.email}</p>}
 
-            {/* submit button*/}
-            {serverMsg && <p role="alert">{serverMsg}</p>}
-            <button type="submit" disabled={submitting}>
-                {submitting ? 'Creating…' : 'Create Ticket'}
-            </button>
-        </form>
+                {/* submit button*/}
+                {serverMsg && <p role="alert">{serverMsg}</p>}
+                <button type="submit" disabled={submitting}>
+                    {submitting ? 'Creating…' : 'Create Ticket'}
+                </button>
+            </form>
+
+            {/* Button to navigate to authentication page */ }
+            <NavButton to="/auth" label="Go to authentication page" />
+        </div>
     );
 }
