@@ -172,4 +172,22 @@ describe('AuthPage', () => {
         expect(await screen.findByText(/invalid/i)).toBeInTheDocument()
     })
 
+    it('forces emails to be the correct format', async () => {
+        const user = userEvent.setup()
+        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(
+            new Response(JSON.stringify({ error: 'Invalid' }), { status: 401 })
+        )
+        render(<AuthPage />)
+
+        // simulate user clicking sign in, then submutting without entering info
+        await user.click(screen.getByRole('button', { name: /sign in/i }))
+
+        await user.type(screen.getByLabelText(/email/i), 'wrong')
+        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
+
+        await user.click(screen.getByRole('button', { name: /submit sign in/i }))
+
+        // expects error message to be displayed
+        expect(screen.getByText(/enter a valid email/i)).toBeInTheDocument();
+    })
 })
