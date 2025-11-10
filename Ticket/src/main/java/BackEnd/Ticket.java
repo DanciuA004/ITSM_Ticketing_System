@@ -1,20 +1,29 @@
 package BackEnd;
-
-import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Ticket {
 	
-	public String Title = "Ticket 1";
+	public String title = "Ticket 1";
+	public Integer id = 000001;
+	public ArrayList<String> assignees = new ArrayList<String>();
 	
 	public Ticket() {
-
+		
 	}
 	
 	public void setTitle(String newTitle) {
-		Title = newTitle;
+		title = newTitle;
 	}
 	
 	public String getTitle() {
-		return Title;
+		return title;
+	}
+	
+	public void addAssignee(String assignee) {
+		assignees.add(assignee);
+	}
+	
+	public void removeAssignee(String assignee) {
+		assignees.remove(assignee);
 	}
 }
