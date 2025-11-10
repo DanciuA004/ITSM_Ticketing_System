@@ -14,11 +14,6 @@ class TicketTest {
 	@BeforeEach void newTicket() {
 		this.newTicket = new Ticket();
 	}
-	
-	private void provideInput(String input) {
-		ByteArrayInputStream testInput = new ByteArrayInputStream(input.getBytes());
-	    System.setIn(testInput);
-	}
 
 	@Test
 	void existsTest() {
