@@ -6,6 +6,7 @@ public class Ticket {
 	public String title = "Ticket 1";
 	public Integer id = 000001;
 	public ArrayList<String> assignees = new ArrayList<String>();
+	private Type type;
 	
 	public Ticket() {
 		
@@ -25,5 +26,13 @@ public class Ticket {
 	
 	public void removeAssignee(String assignee) {
 		assignees.remove(assignee);
+	}
+
+	public void setType(Type type) {
+		this.type = type;
+	}
+
+	public Type getType() {
+		return this.type;
 	}
 }

@@ -63,4 +63,23 @@ class TicketTest {
 		newTicket.removeAssignee("Laptop Support");
 		assertEquals(newTicket.assignees, Arrays.asList());
 	}
+
+	@Test 
+	void ticketTypeTest() {
+		Type incident = Type.INCIDENT;
+		assertEquals(Type.INCIDENT, incident, "Test the Type enum has type INCIDENT");
+
+		Type request = Type.REQUEST;
+		assertEquals(Type.REQUEST, request, "Test the Type enum has type REQUEST");
+	}
+
+	@Test
+	void setTypeTest() {
+		newTicket.setType(Type.INCIDENT);
+		assertEquals(Type.INCIDENT, newTicket.getType(), "Test the Type has been set to Incident");
+
+		newTicket.setType(Type.REQUEST);
+		assertEquals(Type.REQUEST, newTicket.getType(), "Test the Type has been updated to Request");
+	}
+	
 }
