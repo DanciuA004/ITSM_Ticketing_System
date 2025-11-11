@@ -81,5 +81,14 @@ class TicketTest {
 		newTicket.setType(Type.REQUEST);
 		assertEquals(Type.REQUEST, newTicket.getType(), "Test the Type has been updated to Request");
 	}
+
+	@Test
+	void setAssociatedEndUserTest(){
+		newTicket.setEndUser("user0001");
+		assertEquals("user0001", newTicket.getEndUser(), "Test the associated end user has been updated");
+
+		newTicket.setEndUser("user0002");
+		assertEquals("user0002", newTicket.getEndUser(), "Test the associated end user has been changed");
+	}
 	
 }

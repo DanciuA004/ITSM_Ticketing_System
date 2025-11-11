@@ -7,6 +7,7 @@ public class Ticket {
 	public Integer id = 000001;
 	public ArrayList<String> assignees = new ArrayList<String>();
 	private Type type;
+	private String endUser;
 	
 	public Ticket() {
 		
@@ -34,5 +35,13 @@ public class Ticket {
 
 	public Type getType() {
 		return this.type;
+	}
+
+	public void setEndUser(String user){
+		this.endUser = user;
+	}
+
+	public String getEndUser() {
+		return endUser;
 	}
 }
