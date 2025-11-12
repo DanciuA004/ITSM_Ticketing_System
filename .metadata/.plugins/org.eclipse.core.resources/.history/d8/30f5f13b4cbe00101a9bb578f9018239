@@ -1,0 +1,23 @@
+package BackEnd;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class TicketTest {
+	
+	@BeforeEach void newTicket() {
+		Ticket newTicket = new Ticket();
+	}
+
+	@Test
+	void existsTest() {
+		assertNotNull(newTicket);
+	}
+	
+	void titleTest() {
+		
+	}
+
+}
