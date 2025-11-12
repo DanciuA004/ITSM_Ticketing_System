@@ -8,6 +8,7 @@ public class Ticket {
 	public ArrayList<String> assignees = new ArrayList<String>();
 	private Type type;
 	private String endUser;
+	private String category;
 	
 	public Ticket() {
 		
@@ -43,5 +44,13 @@ public class Ticket {
 
 	public String getEndUser() {
 		return endUser;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
+	}
+
+	public String getCategory() {
+		return this.category;
 	}
 }

@@ -90,5 +90,14 @@ class TicketTest {
 		newTicket.setEndUser("user0002");
 		assertEquals("user0002", newTicket.getEndUser(), "Test the associated end user has been changed");
 	}
-	
+
+	@Test
+	void setCategoryTest() {
+		newTicket.setCategory("Software Access");
+		assertEquals("Software Access", newTicket.getCategory());
+
+		newTicket.setCategory("New Hardware");
+		assertEquals("New Hardware", newTicket.getCategory());
+	}
+
 }
