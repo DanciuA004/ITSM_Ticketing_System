@@ -114,16 +114,16 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
     }
 
     return (
-        <div class="flex min-h-screen min-w-screen flex-col items-center justify-center space-y-6 bg-gray-200">
-            <h1 class="mt-3 text-center text-3xl text-black">Authentication Page</h1>
+        <div class="flex flex-col min-h-screen min-w-screen items-center justify-center space-y-6 bg-purple-100">
+            <h1 class="text-3xl text-black">Authentication Page</h1>
             <div class="flex flex-col items-center justify-center space-y-6 rounded-2xl bg-white">
-                <TextField className="text-2xl text-black" 
+                <TextField className="text-2xl text-black m-6" 
                     id="login-email" 
                     label="Input Email: "/>
-                <PasswordField className="text-2xl text-black"
+                <PasswordField className="text-2xl text-black m-6"
                     id="login-password" 
                     label="Input Password: "/>   
-                <div class="flex items-center justify-center space-x-6">
+                <div class="flex items-center justify-center space-x-6 m-6 ">
                     <button type="submit">Submit Sign-In</button>
                     <NavButton to="/tickets/new" label="Go to TicketCreate"/>
                 </div>
