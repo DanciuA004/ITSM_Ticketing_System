@@ -114,63 +114,20 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
     }
 
     return (
-        <div>
-            {/* Tabs component displays buttons ("Log in" | "Register") 
-                allows switching between them */}
-            <Tabs index={tab} setIndex={setTab} />
-
-            {tab === 0 ? ( // 0 Show former, 1 show latter
-                <form onSubmit={(e) => { e.preventDefault(); login() }}>
-                    {/* preventDefault stops the browser from reloading the page and attempting to handle submit's itself. 
-                    Let's us handle scenarios with our own logic; validateLogin in this scenario. */}
-
-                    <TextField id="login-email" label="Email" value={logEmail} onChange={setLogEmail} ariaInvalid={!!logErr.email} />
-                    {/* If there's an email error message in state, display it below the field */}
-                        {logErr.email && <p role="alert" aria-live="polite">{logErr.email}</p>}
-
-                    <PasswordField id="login-password" label="Password" value={logPass} onChange={setLogPass} />
-                        {logErr.password && <p>{logErr.password}</p>}
-
-
-                    {/* render server side errors */}
-                    {serverMsg && (
-                        <p role="alert" aria-live="polite">
-                            {serverMsg}
-                        </p>
-                    )}
-
-                    <button type="submit">Submit Sign in</button>
-                </form>
-            ) :
-            (
-                <form onSubmit={(e) => { e.preventDefault(); register() }}>
-                        {/* similar concept to above */}
-                    <TextField id="reg-name" label="Full name" value={regName} onChange={setRegName} />
-                        {regErr.name && <p>{regErr.name}</p>}
-
-                    <TextField id="reg-email" label="Email" value={regEmail} onChange={setRegEmail} ariaInvalid={!!regErr.email} />
-                        {regErr.email && <p role="alert" aria-live="polite">{regErr.email}</p>}
-
-                    <PasswordField id="reg-password" label="Password" value={regPass} onChange={setRegPass} />
-                        {regErr.password && <p>{regErr.password}</p>}
-
-                    <PasswordField id="reg-confirm" label="Confirm password" value={regConfirm} onChange={setRegConfirm} />
-                        {regErr.confirm && <p>{regErr.confirm}</p>}
-
-
-                    {/* render server side errors */}
-                    {serverMsg && (
-                        <p role="alert" aria-live="polite">
-                            {serverMsg}
-                        </p>
-                    )}
-
-                    <button type="submit">Create account</button>
-                </form>
-                )}
-
-            {/* Button to navigate to ticket creation page */}
-            <NavButton to="/tickets/new" label="Go to TicketCreate" />
+        <div class="flex min-h-screen min-w-screen flex-col items-center justify-center space-y-6 bg-gray-200">
+            <h1 class="mt-3 text-center text-3xl text-black">Authentication Page</h1>
+            <div class="flex flex-col items-center justify-center space-y-6 rounded-2xl bg-white">
+                <TextField className="text-2xl text-black" 
+                    id="login-email" 
+                    label="Input Email: "/>
+                <PasswordField className="text-2xl text-black"
+                    id="login-password" 
+                    label="Input Password: "/>   
+                <div class="flex items-center justify-center space-x-6">
+                    <button type="submit">Submit Sign-In</button>
+                    <NavButton to="/tickets/new" label="Go to TicketCreate"/>
+                </div>
+            </div>
         </div>
     )
 }
