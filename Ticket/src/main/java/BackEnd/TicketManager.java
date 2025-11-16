@@ -3,26 +3,46 @@ package BackEnd;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import javax.sql.DataSource;
 
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
 public class TicketManager {
 
-    private final NamedParameterJdbcTemplate table;
+    private NamedParameterJdbcTemplate table;
 
     public TicketManager(NamedParameterJdbcTemplate jdbcTemplate) {
         this.table = jdbcTemplate;
     }
 
-    public void upload(Ticket newTicket) {
+    @RequestMapping("/upload")
+    public String upload() {
+        String uploadTicket = "INSERT INTO tickets VALUES (000002,:title,:user,:user,:req,:category)";
+        Map<String, String> parameters = new HashMap<String, String>();
+        parameters.put("title", "Title 2");
+        parameters.put("user", "Test_user2");
+        parameters.put("user", "Test_user2");
+        parameters.put("req", "Request");
+        parameters.put("category", "Hardware");
+
+        table.update(uploadTicket, parameters);
+        return "Done";
     }
 
-    public int search(int id) {
+    @RequestMapping("/search")
+    public String search() {
         Ticket ticket = new Ticket();
-        String findTicket = "SELECT COUNT(title) FROM Tickets WHERE id=:id";
+        String findTicket = "SELECT COUNT(id) FROM tickets";
         Map<String, Integer> parameters = new HashMap<String, Integer>();
-        parameters.put("id", 000001);
-        return table.queryForObject(findTicket, parameters, Integer.class);
+        int answer = table.queryForObject(findTicket, parameters, Integer.class);
+        return String.valueOf(answer);
+    }
+
+    public void setDataSource(DataSource dataSource) {
+        this.table = new NamedParameterJdbcTemplate(dataSource);
     }
     
 
