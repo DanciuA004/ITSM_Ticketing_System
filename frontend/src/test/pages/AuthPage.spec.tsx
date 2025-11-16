@@ -39,7 +39,7 @@ describe('AuthPage', () => {
 
         // after switching tabs, Register form should appear
         expect(screen.getByLabelText(/full name/i)).toBeInTheDocument()
-        expect(screen.getByLabelText(/^confirm password$/i)).toBeInTheDocument()
+        expect(screen.getByLabelText(/confirm password/i)).toBeInTheDocument()
     })
 
     it('validates login fields and blocks submit', async () => {
@@ -71,8 +71,8 @@ describe('AuthPage', () => {
 
 
         // enter different passwords
-        await user.type(screen.getByLabelText(/^password$/i), 'password123')
-        await user.type(screen.getByLabelText(/^confirm password$/i), 'nope')
+        await user.type(screen.getByLabelText(/input password/i), 'password123')
+        await user.type(screen.getByLabelText(/confirm password/i), 'nope')
         // trigger re-validate
         await user.click(screen.getByRole('button', { name: /create account/i }))
         expect(screen.getByText(/passwords do not match/i)).toBeInTheDocument()
@@ -93,7 +93,7 @@ describe('AuthPage', () => {
         // simulates entering details and logging in
         render(<AuthPage onAuth={onAuth as any} />)
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
-        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
+        await user.type(screen.getByLabelText(/password/i), 'secret123')
         await user.click(screen.getByRole('button', { name: /submit sign in/i }))
 
         // simulates successful login and storing success token
@@ -110,7 +110,7 @@ describe('AuthPage', () => {
 
         render(<AuthPage />)
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
-        await user.type(screen.getByLabelText(/^password$/i), 'bad')
+        await user.type(screen.getByLabelText(/password/i), 'bad')
         await user.click(screen.getByRole('button', { name: /submit sign in/i }))
 
         // simulates error message for incorrect login
@@ -134,8 +134,8 @@ describe('AuthPage', () => {
         // simulates successful register
         await user.type(screen.getByLabelText(/full name/i), 'bob')
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
-        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
-        await user.type(screen.getByLabelText(/^confirm password$/i), 'secret123')
+        await user.type(screen.getByLabelText(/input password/i), 'secret123')
+        await user.type(screen.getByLabelText(/confirm password/i), 'secret123')
 
         await user.click(screen.getByRole('button', { name: /create account/i }))
 
@@ -163,8 +163,8 @@ describe('AuthPage', () => {
 
         await user.type(screen.getByLabelText(/full name/i), 'bob')
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
-        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
-        await user.type(screen.getByLabelText(/^confirm password$/i), 'secret123')
+        await user.type(screen.getByLabelText(/input password/i), 'secret123')
+        await user.type(screen.getByLabelText(/confirm password/i), 'secret123')
 
         await user.click(screen.getByRole('button', { name: /create account/i }))
 
@@ -183,7 +183,7 @@ describe('AuthPage', () => {
         await user.click(screen.getByRole('button', { name: /sign in/i }))
 
         await user.type(screen.getByLabelText(/email/i), 'wrong')
-        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
+        await user.type(screen.getByLabelText(/password/i), 'secret123')
 
         await user.click(screen.getByRole('button', { name: /submit sign in/i }))
 
@@ -204,8 +204,8 @@ describe('AuthPage', () => {
         // enter incorrect email format
         await user.type(screen.getByLabelText(/full name/i), 'bob')
         await user.type(screen.getByLabelText(/email/i), 'wrong')
-        await user.type(screen.getByLabelText(/^password$/i), 'secret123')
-        await user.type(screen.getByLabelText(/^confirm password$/i), 'secret123')
+        await user.type(screen.getByLabelText(/input password/i), 'secret123')
+        await user.type(screen.getByLabelText(/confirm password/i), 'secret123')
 
         await user.click(screen.getByRole('button', { name: /create account/i }))
 
