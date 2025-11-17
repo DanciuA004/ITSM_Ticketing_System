@@ -1,13 +1,35 @@
 package BackEnd;
-import java.util.ArrayList;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name="tickets", schema="tickets")
 public class Ticket {
-	
-	public String title = "Ticket 1";
-	public Integer id = 000001;
-	public ArrayList<String> assignees = new ArrayList<String>();
+
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	public Integer id;
+
+	@Column(name="title")
+	public String title;
+
+	@Column(name="assignee")
+	public String assignee;
+
+	@Column(name="ticket_type")
+	@Enumerated(EnumType.STRING)
 	private Type type;
+
+	@Column(name="associated_end_user")
 	private String endUser;
+
+	@Column(name="category")
 	private String category;
 	
 	public Ticket() {
@@ -21,13 +43,13 @@ public class Ticket {
 	public String getTitle() {
 		return title;
 	}
-	
-	public void addAssignee(String assignee) {
-		assignees.add(assignee);
+
+	public void setAssignees(String assignee) {
+		this.assignee = assignee;
 	}
-	
-	public void removeAssignee(String assignee) {
-		assignees.remove(assignee);
+
+	public String getAssignee() {
+		return assignee;
 	}
 
 	public void setType(Type type) {
