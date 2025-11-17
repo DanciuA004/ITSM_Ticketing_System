@@ -1,5 +1,4 @@
 package BackEnd;
-<<<<<<< HEAD
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -31,17 +30,6 @@ public class Ticket {
 	private String endUser;
 
 	@Column(name="category")
-=======
-import java.util.ArrayList;
-
-public class Ticket {
-	
-	public String title = "Ticket 1";
-	public Integer id = 000001;
-	public ArrayList<String> assignees = new ArrayList<String>();
-	private Type type;
-	private String endUser;
->>>>>>> BE-User
 	private String category;
 	
 	public Ticket() {
@@ -55,7 +43,6 @@ public class Ticket {
 	public String getTitle() {
 		return title;
 	}
-<<<<<<< HEAD
 
 	public void setAssignees(String assignee) {
 		this.assignee = assignee;
@@ -63,15 +50,6 @@ public class Ticket {
 
 	public String getAssignee() {
 		return assignee;
-=======
-	
-	public void addAssignee(String assignee) {
-		assignees.add(assignee);
-	}
-	
-	public void removeAssignee(String assignee) {
-		assignees.remove(assignee);
->>>>>>> BE-User
 	}
 
 	public void setType(Type type) {
