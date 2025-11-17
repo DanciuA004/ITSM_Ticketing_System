@@ -39,6 +39,7 @@
         <artifactId>postgresql</artifactId>
         <version>42.7.7</version>
     </dependency>
+<<<<<<< HEAD
     <!-- https://mvnrepository.com/artifact/junit/junit -->
     <dependency>
         <groupId>junit</groupId>
@@ -54,3 +55,7 @@
     </dependency>
   </dependencies>
 </project>
+=======
+  </dependencies>
+</project>
+>>>>>>> BE-User
