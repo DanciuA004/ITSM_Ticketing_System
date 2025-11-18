@@ -1,5 +1,7 @@
 package BackEnd;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Optional;
 
 import javax.sql.DataSource;
@@ -29,7 +31,7 @@ public class TicketManager {
         Ticket ticket = new Ticket();
         ticket.setType(Type.INCIDENT);
         ticket.setTitle("Title 4");
-        ticket.setAssignees("User4");
+        ticket.setAssignees(new ArrayList<String>(Arrays.asList("Buenos Aires", "Córdoba", "La Plata")));
         ticket.setCategory("FaultAgain");
         ticket.setEndUser("User4");
         String result = "Error";

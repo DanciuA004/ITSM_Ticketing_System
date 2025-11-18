@@ -1,8 +1,13 @@
 package BackEnd;
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,8 +24,9 @@ public class Ticket {
 	@Column(name="title")
 	public String title;
 
+	@ElementCollection(targetClass = String.class, fetch = FetchType.EAGER)
 	@Column(name="assignee")
-	public String assignee;
+	public ArrayList<String> assignees = new ArrayList<String>();
 
 	@Column(name="ticket_type")
 	@Enumerated(EnumType.STRING)
@@ -44,12 +50,20 @@ public class Ticket {
 		return title;
 	}
 
-	public void setAssignees(String assignee) {
-		this.assignee = assignee;
+	public void setAssignees(ArrayList<String> assignees) {
+		this.assignees = assignees;
 	}
 
-	public String getAssignee() {
-		return assignee;
+	public ArrayList<String> getAssignees() {
+		return assignees;
+	}
+	
+	public void addAssignee(String assignee) {
+		assignees.add(assignee);
+	}
+	
+	public void removeAssignee(String assignee) {
+		assignees.remove(assignee);
 	}
 
 	public void setType(Type type) {
