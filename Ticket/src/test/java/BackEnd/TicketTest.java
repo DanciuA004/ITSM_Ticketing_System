@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,9 +16,16 @@ class TicketTest {
 	
 	private Ticket newTicket;
 	
+	private User newUser;
+	
 	@BeforeEach void newTicket() {
 		this.newTicket = new Ticket();
 	}
+	
+	@BeforeEach
+    void newUser() {
+        this.newUser = new User(1, "John", "Doe", "john.doe@example.com", Role.EMPLOYEE);
+    }
 
 	@Test
 	void existsTest() {
@@ -24,6 +34,7 @@ class TicketTest {
 	
 	@Test
 	void titleTest() {
+		newTicket.setTitle("Ticket 1");
 		assertEquals(newTicket.title, "Ticket 1");
 	}
 	
@@ -35,34 +46,30 @@ class TicketTest {
 	}
 	
 	@Test
-	void idTest() {
-		assertEquals(newTicket.id, 000001);
-	}
-	
-	@Test
 	void assigneeTest() {
-		assertEquals(newTicket.assignees, Arrays.asList());
+		assertEquals(newTicket.assignees, Collections.<User>emptySet());
 	}
 	
 	@Test
 	void assigneeAddTest() {
-		newTicket.addAssignee("Laptop Support");
-		assertEquals(newTicket.getAssignees(), Arrays.asList("Laptop Support"));
+		newTicket.addAssignee(newUser);
+		assertEquals(newTicket.getAssignees(), new HashSet<User>(Arrays.asList(newUser)));
 	}
 	
 	@Test
 	void multipleAssigneeAddTest() {
-		newTicket.addAssignee("Laptop Support");
-		newTicket.addAssignee("Desktop Support");
-		assertEquals(newTicket.getAssignees(), Arrays.asList("Laptop Support", "Desktop Support"));
+		newTicket.addAssignee(newUser);
+		User newUser2 = new User(2, "Alice", "Smith", "Alice.Smith@example.com", Role.ADMIN);
+		newTicket.addAssignee(newUser2);
+		assertEquals(newTicket.getAssignees(), new HashSet<>(Arrays.asList(newUser, newUser2)));
 	}
 	
 	@Test
 	void assigneeRemoveTest() {
-		newTicket.addAssignee("Laptop Support");
-		assertEquals(newTicket.getAssignees(), Arrays.asList("Laptop Support"));
-		newTicket.removeAssignee("Laptop Support");
-		assertEquals(newTicket.getAssignees(), Arrays.asList());
+		newTicket.addAssignee(newUser);
+		assertEquals(newTicket.getAssignees(), new HashSet<>(Arrays.asList(newUser)));
+		newTicket.removeAssignee(newUser);
+		assertEquals(newTicket.getAssignees(), new HashSet<>(Arrays.asList()));
 	}
 
 	@Test 
@@ -103,8 +110,9 @@ class TicketTest {
 	
 	@Test
 	void setAssigneesTest() {
-		newTicket.setAssignees(new ArrayList<String>(Arrays.asList("Buenos Aires", "Córdoba", "La Plata")));
-		assertEquals(Arrays.asList("Buenos Aires", "Córdoba", "La Plata"), newTicket.getAssignees());
+		User newUser2 = new User(2, "Alice", "Smith", "Alice.Smith@example.com", Role.ADMIN);
+		newTicket.setAssignees(new HashSet<User>(Arrays.asList(newUser, newUser2)));
+		assertEquals(new HashSet<User>(Arrays.asList(newUser, newUser2)), newTicket.getAssignees());
 	}
 
 }

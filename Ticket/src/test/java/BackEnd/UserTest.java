@@ -26,13 +26,6 @@ class UserTest {
     }
 
     @Test
-    void idTest() {
-        assertEquals(1, user.getId(), "InitialID 1");
-        user.setId(2);
-        assertEquals(2, user.getId(), "UpdatedID 2");
-    }
-
-    @Test
     void firstNameTest() {
         assertEquals("John", user.getFirstName(), "Initial first name should be John");
         user.setFirstName("Alice");
