@@ -35,7 +35,6 @@ public class Ticket {
 			name = "users_tickets_assigned",
 			joinColumns = @JoinColumn(name = "ticket_id"),
 			inverseJoinColumns = @JoinColumn(name = "user_id"))
-	@Column(name="assignee")
 	public Set<User> assignees = new HashSet<User>();
 
 	@Column(name="ticket_type")

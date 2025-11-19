@@ -33,7 +33,6 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
     
-    @Column(name="tickets_assigned")
     @ManyToMany(mappedBy = "assignees")
     Set<Ticket> tickets_assigned = new HashSet<Ticket>();
 
