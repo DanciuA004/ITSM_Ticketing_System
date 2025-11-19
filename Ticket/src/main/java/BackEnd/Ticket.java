@@ -1,7 +1,10 @@
 package BackEnd;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
@@ -11,6 +14,9 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -24,9 +30,13 @@ public class Ticket {
 	@Column(name="title")
 	public String title;
 
-	@ElementCollection(targetClass = String.class, fetch = FetchType.EAGER)
+	@ManyToMany
+	@JoinTable(
+			name = "users_tickets_assigned",
+			joinColumns = @JoinColumn(name = "ticket_id"),
+			inverseJoinColumns = @JoinColumn(name = "user_id"))
 	@Column(name="assignee")
-	public ArrayList<String> assignees = new ArrayList<String>();
+	public Set<User> assignees = new HashSet<User>();
 
 	@Column(name="ticket_type")
 	@Enumerated(EnumType.STRING)
@@ -50,19 +60,19 @@ public class Ticket {
 		return title;
 	}
 
-	public void setAssignees(ArrayList<String> assignees) {
+	public void setAssignees(Set<User> assignees) {
 		this.assignees = assignees;
 	}
 
-	public ArrayList<String> getAssignees() {
+	public Set<User> getAssignees() {
 		return assignees;
 	}
 	
-	public void addAssignee(String assignee) {
+	public void addAssignee(User assignee) {
 		assignees.add(assignee);
 	}
 	
-	public void removeAssignee(String assignee) {
+	public void removeAssignee(User assignee) {
 		assignees.remove(assignee);
 	}
 

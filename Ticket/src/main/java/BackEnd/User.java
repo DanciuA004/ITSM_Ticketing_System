@@ -1,4 +1,7 @@
 package BackEnd;
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -6,6 +9,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -28,6 +32,10 @@ public class User {
     @Column(name="role")
     @Enumerated(EnumType.STRING)
     private Role role;
+    
+    @Column(name="tickets_assigned")
+    @ManyToMany(mappedBy = "assignees")
+    Set<Ticket> tickets_assigned = new HashSet<Ticket>();
 
     public User() {}
 

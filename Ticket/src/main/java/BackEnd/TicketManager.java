@@ -2,6 +2,7 @@ package BackEnd;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Optional;
 
 import javax.sql.DataSource;
@@ -31,7 +32,9 @@ public class TicketManager {
         Ticket ticket = new Ticket();
         ticket.setType(Type.INCIDENT);
         ticket.setTitle("Title 4");
-        ticket.setAssignees(new ArrayList<String>(Arrays.asList("Buenos Aires", "Córdoba", "La Plata")));
+        User user = new User(1, "Alice", "Smith", "alice.smith@example.com", Role.ADMIN);
+        User user2 = new User(2, "Alice", "Smith", "alice.smith@example.com", Role.ADMIN);
+        ticket.setAssignees(new HashSet<User>(Arrays.asList(user, user2)));
         ticket.setCategory("FaultAgain");
         ticket.setEndUser("User4");
         String result = "Error";
