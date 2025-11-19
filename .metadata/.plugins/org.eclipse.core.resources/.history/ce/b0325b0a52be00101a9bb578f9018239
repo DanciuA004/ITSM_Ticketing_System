@@ -1,0 +1,10 @@
+package BackEnd;
+
+public class Ticket {
+	
+	public String Title = "Ticket 1";
+	
+	public Ticket() {
+		
+	}
+}
