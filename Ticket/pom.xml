@@ -46,11 +46,12 @@
         <version>4.13.2</version>
         <scope>test</scope>
     </dependency>
-        <!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-jdbc-test -->
+    	<!-- Add Spring Boot test support: MockMvc, WebMvcTest, MockitoBean, etc. -->
     <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-jdbc-test</artifactId>
-        <version>4.0.0-RC2</version>
-    </dependency>
+    	<groupId>org.springframework.boot</groupId>
+    	<artifactId>spring-boot-starter-test</artifactId>
+    	<version>3.5.7</version>
+    	<scope>test</scope>
+	</dependency>
   </dependencies>
 </project>

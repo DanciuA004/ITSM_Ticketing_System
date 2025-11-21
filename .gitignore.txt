@@ -58,3 +58,6 @@ pnpm-debug.log*
 # VS Code or IDE settings
 .vscode/
 .idea/
+
+# Ignore meta deta
+/.metadata/
