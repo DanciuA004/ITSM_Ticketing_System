@@ -13,10 +13,13 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+
 
 @RunWith(SpringRunner.class)
-@WebMvcTest(TicketController.class)
+@SpringBootTest
+@AutoConfigureMockMvc
 public class TicketControllerTest {
 
     @Autowired
@@ -33,7 +36,7 @@ public class TicketControllerTest {
                     "title": "Printer broken",
                     "description": "Cannot print in lab 3",
                     "priority": "P1",
-                    "type": "Incident",
+                    "type": "INCIDENT",
                     "category": "Hardware",
                     "email": "student@example.com"
                 }
