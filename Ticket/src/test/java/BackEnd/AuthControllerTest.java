@@ -44,6 +44,7 @@ public class AuthControllerTest {
         fake.setId(1);
         fake.setEmail("test@example.com");
         fake.setRole(Role.END_USER);
+        fake.setPassword("secret123");
 
         when(userRepository.findByEmail("test@example.com"))
                 .thenReturn(Optional.of(fake));
@@ -56,6 +57,7 @@ public class AuthControllerTest {
             .andExpect(jsonPath("$.user.email").value("test@example.com"))
             .andExpect(jsonPath("$.token").exists());
     }
+
 
     @Test
     public void loginFailsWhenUserNotFound() throws Exception {
