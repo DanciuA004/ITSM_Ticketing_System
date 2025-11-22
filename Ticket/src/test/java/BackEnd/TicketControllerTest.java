@@ -153,4 +153,24 @@ public class TicketControllerTest {
 		// make sure we never try to save an invalid ticket
 		verify(ticketRepository, never()).save(any());
 	}
+	
+	@Test
+	public void returns400WhenTypeIsMissing() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Type is required"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
 }
