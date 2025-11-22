@@ -56,4 +56,25 @@ public class AuthControllerTest {
             .andExpect(jsonPath("$.user.email").value("test@example.com"))
             .andExpect(jsonPath("$.token").exists());
     }
+
+    @Test
+    public void loginFailsWhenUserNotFound() throws Exception {
+        String requestBody = """
+            {
+              "email": "unknown@example.com",
+              "password": "anything"
+            }
+            """;
+
+        when(userRepository.findByEmail("unknown@example.com"))
+                .thenReturn(Optional.empty());
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.message").value("Invalid email or password"));
+
+        verify(userRepository, never()).save(any());
+    }
 }
