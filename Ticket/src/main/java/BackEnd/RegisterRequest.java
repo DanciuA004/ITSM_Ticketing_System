@@ -1,5 +1,6 @@
 package BackEnd;
 
+//Simple JavaBean explicitly for JSON binding
 public class RegisterRequest {
 
 	private String name;
