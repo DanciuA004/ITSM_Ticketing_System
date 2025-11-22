@@ -74,4 +74,24 @@ public class TicketControllerTest {
 		// make sure we never try to save an invalid ticket
 		verify(ticketRepository, never()).save(any());
 	}
+	
+	@Test
+	public void returns400WhenDescriptionIsMissing() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Description is required"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
 }
