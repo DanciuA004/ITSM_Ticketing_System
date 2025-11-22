@@ -1,6 +1,7 @@
 package BackEnd;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,15 +29,22 @@ public class AuthController {
 		}
 
 		Optional<User> userOpt = userRepository.findByEmail(req.getEmail());
+		
+		// Basic email check
 		if (userOpt.isEmpty()) {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
 		}
 
 		User user = userOpt.get();
 
-		// Token generation to match frontend
+		// Basic password check
+		if (!Objects.equals(user.getPassword(), req.getPassword())) {
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
+		}
+
 		String token = UUID.randomUUID().toString();
 
 		return ResponseEntity.ok(Map.of("message", "Login successful", "user", user, "token", token));
 	}
+
 }
