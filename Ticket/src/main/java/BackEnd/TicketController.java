@@ -25,11 +25,22 @@ public class TicketController {
 		if (req.getTitle() == null || req.getTitle().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Title is required"));
 		}
-		
+
 		if (req.getDescription() == null || req.getDescription().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Description is required"));
 		}
 
+		if (req.getPriority() == null || req.getPriority().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Priority is required"));
+		}
+
+		if (req.getCategory() == null || req.getCategory().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Category is required"));
+		}
+
+		if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "email is required"));
+		}
 
 		Ticket t = new Ticket();
 		t.setTitle(req.getTitle());
