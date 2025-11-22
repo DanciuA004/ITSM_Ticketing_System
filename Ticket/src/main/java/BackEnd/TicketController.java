@@ -1,6 +1,7 @@
 package BackEnd;
 
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,6 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class TicketController {
 
 	private final TicketRepository ticketRepository;
+	
+	// basic email regex to match frontend: [^@\s]+@[^@\s]+\.[^@\s]+
+    private static final Pattern EMAIL_REGEX =
+            Pattern.compile("[^@\\s]+@[^@\\s]+\\.[^@\\s]+", Pattern.CASE_INSENSITIVE);
+
 
 	public TicketController(TicketRepository ticketRepository) {
 		this.ticketRepository = ticketRepository;
@@ -41,6 +47,10 @@ public class TicketController {
 		if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "email is required"));
 		}
+		
+		if (!EMAIL_REGEX.matcher(req.getEmail().trim()).matches()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Please enter a valid email"));
+        }
 		
 		if (req.getType() == null || req.getType().toString().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Type is required"));
