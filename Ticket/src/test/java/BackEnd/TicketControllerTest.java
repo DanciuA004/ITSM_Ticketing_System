@@ -15,6 +15,8 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
 
 @RunWith(SpringRunner.class)
@@ -22,37 +24,54 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 @AutoConfigureMockMvc
 public class TicketControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+	@Autowired
+	private MockMvc mockMvc;
 
-    @MockitoBean
-    private TicketRepository ticketRepository;
+	@MockitoBean
+	private TicketRepository ticketRepository;
 
-    @Test
-    public void createsTicketSuccessfully() throws Exception {
+	@Test
+	public void createsTicketSuccessfully() throws Exception {
 
-        String requestBody = """
-                {
-                    "title": "Printer broken",
-                    "description": "Cannot print in lab 3",
-                    "priority": "P1",
-                    "type": "INCIDENT",
-                    "category": "Hardware",
-                    "email": "student@example.com"
-                }
-                """;
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
 
-        Ticket saved = new Ticket();
-        saved.setId(1);
-        saved.setTitle("Printer broken");
+		Ticket saved = new Ticket();
+		saved.setId(1);
+		saved.setTitle("Printer broken");
 
-        when(ticketRepository.save(any())).thenReturn(saved);
+		when(ticketRepository.save(any())).thenReturn(saved);
 
-        mockMvc.perform(post("/api/tickets")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.ticket.id").value(1))
-                .andExpect(jsonPath("$.ticket.title").value("Printer broken"));
-    }
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.ticket.id").value(1))
+				.andExpect(jsonPath("$.ticket.title").value("Printer broken"));
+	}
+
+	@Test
+	public void returns400WhenTitleIsMissing() throws Exception {
+		String requestBody = """
+				{
+				    "title": "",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Title is required"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
 }
