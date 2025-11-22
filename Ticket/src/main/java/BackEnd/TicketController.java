@@ -25,6 +25,10 @@ public class TicketController {
 		if (req.getTitle() == null || req.getTitle().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Title is required"));
 		}
+		
+		if (req.getDescription() == null || req.getDescription().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Description is required"));
+		}
 
 
 		Ticket t = new Ticket();
