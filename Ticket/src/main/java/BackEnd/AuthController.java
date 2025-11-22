@@ -12,34 +12,31 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final UserRepository userRepository;
+	private final UserRepository userRepository;
 
-    public AuthController(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+	public AuthController(UserRepository userRepository) {
+		this.userRepository = userRepository;
+	}
 
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest req) {
+	@PostMapping("/login")
+	public ResponseEntity<?> login(@RequestBody LoginRequest req) {
 
-        if (req.getEmail() == null || req.getEmail().trim().isEmpty()
-            || req.getPassword() == null || req.getPassword().trim().isEmpty()) {
+		if (req.getEmail() == null || req.getEmail().trim().isEmpty() || req.getPassword() == null
+				|| req.getPassword().trim().isEmpty()) {
 
-            return ResponseEntity.badRequest()
-                    .body(Map.of("message", "Email and password are required"));
-        }
+			return ResponseEntity.badRequest().body(Map.of("message", "Email and password are required"));
+		}
 
-        Optional<User> userOpt = userRepository.findByEmail(req.getEmail());
-        User user = userOpt.get();
+		Optional<User> userOpt = userRepository.findByEmail(req.getEmail());
+		if (userOpt.isEmpty()) {
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
+		}
 
-        // Token generation to match frontend
-        String token = UUID.randomUUID().toString();
+		User user = userOpt.get();
 
-        return ResponseEntity.ok(
-            Map.of(
-                "message", "Login successful",
-                "user", user,
-                "token", token
-            )
-        );
-    }
+		// Token generation to match frontend
+		String token = UUID.randomUUID().toString();
+
+		return ResponseEntity.ok(Map.of("message", "Login successful", "user", user, "token", token));
+	}
 }
