@@ -18,7 +18,6 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-
 @RunWith(SpringRunner.class)
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -74,7 +73,7 @@ public class TicketControllerTest {
 		// make sure we never try to save an invalid ticket
 		verify(ticketRepository, never()).save(any());
 	}
-	
+
 	@Test
 	public void returns400WhenDescriptionIsMissing() throws Exception {
 		String requestBody = """
@@ -90,6 +89,66 @@ public class TicketControllerTest {
 
 		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
 				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Description is required"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
+
+	@Test
+	public void returns400WhenPriorityIsMissing() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Priority is required"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
+
+	@Test
+	public void returns400WhenCategoryIsMissing() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "",
+				    "email": "student@example.com"
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Category is required"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
+
+	@Test
+	public void returns400WhenEmailIsMissing() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": ""
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("email is required"));
 
 		// make sure we never try to save an invalid ticket
 		verify(ticketRepository, never()).save(any());
