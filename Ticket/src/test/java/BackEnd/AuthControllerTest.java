@@ -121,4 +121,21 @@ public class AuthControllerTest {
 				.andExpect(jsonPath("$.user.email").value("charlie@example.com"));
 	}
 
+	@Test
+	public void registerFailsWhenPasswordsDoNotMatch() throws Exception {
+		String requestBody = """
+				{
+				  "name": "Alice",
+				  "email": "alice@example.com",
+				  "password": "secret123",
+				  "confirm": "different"
+				}
+				""";
+
+		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Passwords do not match"));
+
+		verify(userRepository, never()).save(any());
+	}
+
 }
