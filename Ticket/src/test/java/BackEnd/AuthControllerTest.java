@@ -25,86 +25,100 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 public class AuthControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+	@Autowired
+	private MockMvc mockMvc;
 
-    @MockitoBean
-    private UserRepository userRepository;
+	@MockitoBean
+	private UserRepository userRepository;
 
-    @Test
-    public void loginSucceedsWhenUserExists() throws Exception {
-        String requestBody = """
-            {
-              "email": "test@example.com",
-              "password": "secret123"
-            }
-            """;
+	@Test
+	public void loginSucceedsWhenUserExists() throws Exception {
+		String requestBody = """
+				{
+				  "email": "test@example.com",
+				  "password": "secret123"
+				}
+				""";
 
-        User fake = new User();
-        fake.setId(1);
-        fake.setEmail("test@example.com");
-        fake.setRole(Role.END_USER);
-        fake.setPassword("secret123");
+		User fake = new User();
+		fake.setId(1);
+		fake.setEmail("test@example.com");
+		fake.setRole(Role.END_USER);
+		fake.setPassword("secret123");
 
-        when(userRepository.findByEmail("test@example.com"))
-                .thenReturn(Optional.of(fake));
+		when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(fake));
 
-        mockMvc.perform(post("/api/auth/login")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.message").value("Login successful"))
-            .andExpect(jsonPath("$.user.email").value("test@example.com"))
-            .andExpect(jsonPath("$.token").exists());
-    }
+		mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.message").value("Login successful"))
+				.andExpect(jsonPath("$.user.email").value("test@example.com")).andExpect(jsonPath("$.token").exists());
+	}
 
+	@Test
+	public void loginFailsWhenUserNotFound() throws Exception {
+		String requestBody = """
+				{
+				  "email": "unknown@example.com",
+				  "password": "anything"
+				}
+				""";
 
-    @Test
-    public void loginFailsWhenUserNotFound() throws Exception {
-        String requestBody = """
-            {
-              "email": "unknown@example.com",
-              "password": "anything"
-            }
-            """;
+		when(userRepository.findByEmail("unknown@example.com")).thenReturn(Optional.empty());
 
-        when(userRepository.findByEmail("unknown@example.com"))
-                .thenReturn(Optional.empty());
+		mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isUnauthorized())
+				.andExpect(jsonPath("$.message").value("Invalid email or password"));
 
-        mockMvc.perform(post("/api/auth/login")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody))
-            .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.message").value("Invalid email or password"));
+		verify(userRepository, never()).save(any());
+	}
 
-        verify(userRepository, never()).save(any());
-    }
-    
-    @Test
-    public void loginFailsWhenPasswordIsIncorrect() throws Exception {
-        String requestBody = """
-            {
-              "email": "test@example.com",
-              "password": "wrongpass"
-            }
-            """;
+	@Test
+	public void loginFailsWhenPasswordIsIncorrect() throws Exception {
+		String requestBody = """
+				{
+				  "email": "test@example.com",
+				  "password": "wrongpass"
+				}
+				""";
 
-        User fake = new User();
-        fake.setId(1);
-        fake.setEmail("test@example.com");
-        fake.setRole(Role.END_USER);
-        fake.setPassword("correctpass");
+		User fake = new User();
+		fake.setId(1);
+		fake.setEmail("test@example.com");
+		fake.setRole(Role.END_USER);
+		fake.setPassword("correctpass");
 
-        when(userRepository.findByEmail("test@example.com"))
-                .thenReturn(Optional.of(fake));
+		when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(fake));
 
-        mockMvc.perform(post("/api/auth/login")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(requestBody))
-            .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.message").value("Invalid email or password"));
+		mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isUnauthorized())
+				.andExpect(jsonPath("$.message").value("Invalid email or password"));
 
-        verify(userRepository, never()).save(any());
-    }
+		verify(userRepository, never()).save(any());
+	}
+
+	@Test
+	public void registerSucceedsForNewUser() throws Exception {
+		String requestBody = """
+				{
+				  "name": "Charlie",
+				  "email": "charlie@example.com",
+				  "password": "secret123",
+				  "confirm": "secret123"
+				}
+				""";
+
+		when(userRepository.findByEmail("charlie@example.com")).thenReturn(Optional.empty());
+
+		User saved = new User();
+		saved.setId(100);
+		saved.setEmail("charlie@example.com");
+		saved.setRole(Role.END_USER);
+		saved.setPassword("secret123"); // for now, plain; later this will be a hash
+
+		when(userRepository.save(any(User.class))).thenReturn(saved);
+
+		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.message").value("Registration successful"))
+				.andExpect(jsonPath("$.user.email").value("charlie@example.com"));
+	}
 
 }
