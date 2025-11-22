@@ -5,7 +5,7 @@ public class TicketCreateRequest {
 	private String title;
 	private String description;
 	private String priority;
-	private Type type;
+	private String type;
 	private String category;
 	private String email;
 
@@ -37,11 +37,11 @@ public class TicketCreateRequest {
 		return priority;
 	}
 
-	public void setType(Type type) {
+	public void setType(String type) {
 		this.type = type;
 	}
 
-	public Type getType() {
+	public String getType() {
 		return type;
 	}
 
