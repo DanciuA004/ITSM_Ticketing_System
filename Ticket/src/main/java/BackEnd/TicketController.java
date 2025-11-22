@@ -15,7 +15,7 @@ public class TicketController {
 
 	private final TicketRepository ticketRepository;
 	
-	// basic email regex to match frontend: [^@\s]+@[^@\s]+\.[^@\s]+
+	// Basic email regex to match frontend: [^@\s]+@[^@\s]+\.[^@\s]+
     private static final Pattern EMAIL_REGEX =
             Pattern.compile("[^@\\s]+@[^@\\s]+\\.[^@\\s]+", Pattern.CASE_INSENSITIVE);
 
@@ -56,6 +56,7 @@ public class TicketController {
 			return ResponseEntity.badRequest().body(Map.of("message", "Type is required"));
 		}
 
+		// Create the ticket instance and fills it with the data entered by the user
 		Ticket t = new Ticket();
 		t.setTitle(req.getTitle());
 		t.setDescription(req.getDescription());
@@ -63,11 +64,12 @@ public class TicketController {
 		t.setCategory(req.getCategory());
 		t.setEmail(req.getEmail());
 
-		// forces given incident/request param to match enum format
+		// Forces given incident/request param to match enum format
 		t.setType(Type.forceEnum(req.getType()));
 
 		Ticket saved = ticketRepository.save(t);
 
+		// Forces the created ticket to be made successfully then returns it
 		return ResponseEntity.ok(Map.of("ticket", saved));
 	}
 }
