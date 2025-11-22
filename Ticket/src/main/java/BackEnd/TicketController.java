@@ -41,6 +41,10 @@ public class TicketController {
 		if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "email is required"));
 		}
+		
+		if (req.getType() == null || req.getType().toString().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Type is required"));
+		}
 
 		Ticket t = new Ticket();
 		t.setTitle(req.getTitle());
@@ -50,9 +54,7 @@ public class TicketController {
 		t.setEmail(req.getEmail());
 
 		// forces given incident/request param to match enum format
-		if (req.getType() != null) {
-			t.setType(Type.forceEnum(req.getType()));
-		}
+		t.setType(Type.forceEnum(req.getType()));
 
 		Ticket saved = ticketRepository.save(t);
 
