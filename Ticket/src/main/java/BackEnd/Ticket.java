@@ -51,7 +51,7 @@ public class Ticket {
 	@Column(name = "priority")
 	private String priority;
 
-	@Column(name = "contact_email")
+	@Column(name = "email")
 	private String email;
 
 	public Ticket() {
