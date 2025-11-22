@@ -173,4 +173,24 @@ public class TicketControllerTest {
 		// make sure we never try to save an invalid ticket
 		verify(ticketRepository, never()).save(any());
 	}
+	
+	@Test
+	public void returns400WhenEmailFormatIsIncorrect() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student"
+				}
+				""";
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Please enter a valid email"));
+
+		// make sure we never try to save an invalid ticket
+		verify(ticketRepository, never()).save(any());
+	}
 }
