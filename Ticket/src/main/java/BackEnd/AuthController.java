@@ -29,7 +29,7 @@ public class AuthController {
 		}
 
 		Optional<User> userOpt = userRepository.findByEmail(req.getEmail());
-
+		
 		// Basic email check
 		if (userOpt.isEmpty()) {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
@@ -46,19 +46,42 @@ public class AuthController {
 
 		return ResponseEntity.ok(Map.of("message", "Login successful", "user", user, "token", token));
 	}
-
+	
 	@PostMapping("/register")
 	public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
 
-		User user = new User();
-		user.setEmail(req.getEmail());
-		user.setRole(Role.END_USER);
+	    // basic required checks
+	    if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
+	        return ResponseEntity.badRequest()
+	                .body(Map.of("message", "Email is required"));
+	    }
+	    if (req.getPassword() == null || req.getPassword().trim().isEmpty()
+	            || req.getConfirm() == null || req.getConfirm().trim().isEmpty()) {
+	        return ResponseEntity.badRequest()
+	                .body(Map.of("message", "Password and confirmation are required"));
+	    }
 
-		user.setPassword(req.getPassword());
+	    // password matching
+	    if (!req.getPassword().equals(req.getConfirm())) {
+	        return ResponseEntity.badRequest()
+	                .body(Map.of("message", "Passwords do not match"));
+	    }
 
-		User saved = userRepository.save(user);
+	    // build new user
+	    User user = new User();
+	    user.setEmail(req.getEmail());
+	    user.setRole(Role.END_USER);
+	    user.setPassword(req.getPassword());
 
-		return ResponseEntity.ok(Map.of("message", "Registration successful", "user", saved));
+	    User saved = userRepository.save(user);
+
+	    return ResponseEntity.ok(
+	        Map.of(
+	            "message", "Registration successful",
+	            "user", saved
+	        )
+	    );
 	}
+
 
 }
