@@ -29,7 +29,7 @@ public class AuthController {
 		}
 
 		Optional<User> userOpt = userRepository.findByEmail(req.getEmail());
-		
+
 		// Basic email check
 		if (userOpt.isEmpty()) {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
@@ -45,6 +45,20 @@ public class AuthController {
 		String token = UUID.randomUUID().toString();
 
 		return ResponseEntity.ok(Map.of("message", "Login successful", "user", user, "token", token));
+	}
+
+	@PostMapping("/register")
+	public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
+
+		User user = new User();
+		user.setEmail(req.getEmail());
+		user.setRole(Role.END_USER);
+
+		user.setPassword(req.getPassword());
+
+		User saved = userRepository.save(user);
+
+		return ResponseEntity.ok(Map.of("message", "Registration successful", "user", saved));
 	}
 
 }
