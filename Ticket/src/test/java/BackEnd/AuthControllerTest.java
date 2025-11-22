@@ -79,4 +79,32 @@ public class AuthControllerTest {
 
         verify(userRepository, never()).save(any());
     }
+    
+    @Test
+    public void loginFailsWhenPasswordIsIncorrect() throws Exception {
+        String requestBody = """
+            {
+              "email": "test@example.com",
+              "password": "wrongpass"
+            }
+            """;
+
+        User fake = new User();
+        fake.setId(1);
+        fake.setEmail("test@example.com");
+        fake.setRole(Role.END_USER);
+        fake.setPassword("correctpass");
+
+        when(userRepository.findByEmail("test@example.com"))
+                .thenReturn(Optional.of(fake));
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.message").value("Invalid email or password"));
+
+        verify(userRepository, never()).save(any());
+    }
+
 }
