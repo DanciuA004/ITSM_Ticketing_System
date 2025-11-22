@@ -12,25 +12,35 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/tickets")
 public class TicketController {
 
-    private final TicketRepository ticketRepository;
+	private final TicketRepository ticketRepository;
 
-    public TicketController(TicketRepository ticketRepository) {
-        this.ticketRepository = ticketRepository;
-    }
+	public TicketController(TicketRepository ticketRepository) {
+		this.ticketRepository = ticketRepository;
+	}
 
-    @PostMapping
-    public ResponseEntity<?> createTicket(@RequestBody TicketCreateRequest req) {
+	@PostMapping
+	public ResponseEntity<?> createTicket(@RequestBody TicketCreateRequest req) {
 
-        Ticket t = new Ticket();
-        t.setTitle(req.getTitle());
-        t.setDescription(req.getDescription());
-        t.setPriority(req.getPriority());
-        t.setType(req.getType());
-        t.setCategory(req.getCategory());
-        t.setEmail(req.getEmail());
+		// server-side validation for required fields
+		if (req.getTitle() == null || req.getTitle().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Title is required"));
+		}
 
-        Ticket saved = ticketRepository.save(t);
 
-        return ResponseEntity.ok(Map.of("ticket", saved));
-    }
+		Ticket t = new Ticket();
+		t.setTitle(req.getTitle());
+		t.setDescription(req.getDescription());
+		t.setPriority(req.getPriority());
+		t.setCategory(req.getCategory());
+		t.setEmail(req.getEmail());
+
+		// forces given incident/request param to match enum format
+		if (req.getType() != null) {
+			t.setType(Type.forceEnum(req.getType()));
+		}
+
+		Ticket saved = ticketRepository.save(t);
+
+		return ResponseEntity.ok(Map.of("ticket", saved));
+	}
 }
