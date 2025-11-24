@@ -100,7 +100,8 @@ public class AuthControllerTest {
 	public void registerSucceedsForNewUser() throws Exception {
 		String requestBody = """
 				{
-				  "name": "Charlie",
+				  "firstName": "Charlie",
+				  "lastName": "Brown",
 				  "email": "charlie@example.com",
 				  "password": "secret123",
 				  "confirm": "secret123"
@@ -110,13 +111,17 @@ public class AuthControllerTest {
 		when(userRepository.findByEmail("charlie@example.com")).thenReturn(Optional.empty());
 
 		User saved = new User();
+		saved.setFirstName("Charlie");
+		saved.setLastName("Brown");
 		saved.setId(100);
 		saved.setEmail("charlie@example.com");
 		saved.setRole(Role.END_USER);
-		saved.setPassword("secret123"); // for now, plain; later this will be a hash
+		saved.setPassword(BCrypt.hashpw("secret123", BCrypt.gensalt()));
 
 		when(userRepository.save(any(User.class))).thenReturn(saved);
 
+		System.out.println("This is the" + saved.getFirstName());
+		
 		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.message").value("Registration successful"))
 				.andExpect(jsonPath("$.user.email").value("charlie@example.com"));
@@ -126,7 +131,8 @@ public class AuthControllerTest {
 	public void registerFailsWhenPasswordsDoNotMatch() throws Exception {
 		String requestBody = """
 				{
-				  "name": "Alice",
+				  "firstName": "Alice",
+				  "lastName": "Brown",
 				  "email": "alice@example.com",
 				  "password": "secret123",
 				  "confirm": "different"
@@ -143,7 +149,8 @@ public class AuthControllerTest {
 	public void registerFailsWhenEmailAlreadyExists() throws Exception {
 		String requestBody = """
 				{
-				  "name": "Bob",
+				  "firstName": "Bob",
+				  "lastName": "Brown",
 				  "email": "bob@example.com",
 				  "password": "secret123",
 				  "confirm": "secret123"
@@ -158,6 +165,24 @@ public class AuthControllerTest {
 
 		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
 				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Email already registered"));
+
+		verify(userRepository, never()).save(any());
+	}
+
+	@Test
+	public void registerFailsFirstNameEmpty() throws Exception {
+		String requestBody = """
+				{
+				  "firstName": "",
+				  "lastName": "Brown",
+				  "email": "bob@example.com",
+				  "password": "secret123",
+				  "confirm": "secret123"
+				}
+				""";
+
+		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("First name is required"));
 
 		verify(userRepository, never()).save(any());
 	}
