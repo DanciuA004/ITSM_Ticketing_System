@@ -18,11 +18,13 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
 
 
     // register state setup 
-    const [regName, setRegName] = useState('')
-    const [regEmail, setRegEmail] = useState('')
-    const [regPass, setRegPass] = useState('')
-    const [regConfirm, setRegConfirm] = useState('')
-    const [regErr, setRegErr] = useState<{ name?: string; email?: string; password?: string; confirm?: string }>({})
+    const [regFirstName, setRegFirstName] = useState('');
+    const [regLastName, setRegLastName] = useState('');
+    const [regEmail, setRegEmail] = useState('');
+    const [regPass, setRegPass] = useState('');
+    const [regConfirm, setRegConfirm] = useState('');
+
+    const [regErr, setRegErr] = useState<{ firstname?: string; lastname?: string; email?: string; password?: string; confirm?: string }>({})
 
     // server message state setup
     const [serverMsg, setServerMsg] = useState<string | null>(null);
@@ -49,10 +51,11 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
 
     function validateRegister() {
         // temp error container
-        const e: { name?: string; email?: string; password?: string; confirm?: string } = {};
+        const e: { firstname?: string; lastname?: string; email?: string; password?: string; confirm?: string } = {};
 
         // fill container with error messages
-        if (!regName) e.name = 'Name is required'
+        if (!regFirstName) e.firstname = 'First name is required'
+        if (!regLastName) e.lastname = 'Last name is required'
         if (!regEmail) e.email = 'Email is required'
         else if (!emailRegex.test(regEmail)) e.email = 'Enter a valid email';
         if (!regPass) e.password = 'Password is required'
@@ -95,7 +98,7 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
         const res = await fetch('/api/auth/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: regName, email: regEmail, password: regPass, confirm: regConfirm })
+            body: JSON.stringify({ firstname: regFirstName, lastname: regLastName, email: regEmail, password: regPass, confirm: regConfirm })
         });
 
         // parses response body as JSON
@@ -150,9 +153,12 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
                         <h1 className="text-3xl text-black">Register Page</h1>
                         <form className="flex flex-col items-center justify-center space-y-6" onSubmit={(e) => { e.preventDefault(); register() }}>
                                 {/* similar concept to above */}
-                            <TextField className="text-2xl text-black m-6" id="reg-name" label="Input Full Name: " value={regName} onChange={setRegName} />
-                                {regErr.name && <p className="text-black m-3">{regErr.name}</p>}
-    
+                            <TextField className="text-2xl text-black m-6" id="reg-firstname" label="First Name: " value={regFirstName} onChange={setRegFirstName} ariaInvalid={!!regErr.firstname} />
+                                {regErr.firstname && <p className="text-black m-3" role="alert" aria-live="polite">{regErr.firstname}</p>}
+
+                            <TextField className="text-2xl text-black m-6" id="reg-lastname" label="Last Name: " value={regLastName} onChange={setRegLastName} ariaInvalid={!!regErr.lastname} />
+                                {regErr.lastname && <p className="text-black m-3" role="alert" aria-live="polite">{regErr.lastname}</p>}
+
                             <TextField className="text-2xl text-black m-6" id="reg-email" label="Input Email: " value={regEmail} onChange={setRegEmail} ariaInvalid={!!regErr.email} />
                                 {regErr.email && <p className="text-black m-3" role="alert" aria-live="polite">{regErr.email}</p>}
     
