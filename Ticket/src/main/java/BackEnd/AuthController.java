@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -37,8 +38,8 @@ public class AuthController {
 
 		User user = userOpt.get();
 
-		// Basic password check
-		if (!Objects.equals(user.getPassword(), req.getPassword())) {
+		// Encrypted password check
+		if (!BCrypt.checkpw(req.getPassword(), user.getPassword())) {
 			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "Invalid email or password"));
 		}
 
@@ -74,7 +75,10 @@ public class AuthController {
 		User user = new User();
 		user.setEmail(req.getEmail());
 		user.setRole(Role.END_USER);
-		user.setPassword(req.getPassword());
+
+		// Implements BCrypt to safely hash passwords
+		String hashed = BCrypt.hashpw(req.getPassword(), BCrypt.gensalt());
+		user.setPassword(hashed);
 
 		User saved = userRepository.save(user);
 
