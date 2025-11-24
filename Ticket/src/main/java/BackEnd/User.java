@@ -21,11 +21,11 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	public Integer id;
 
-	@Column(name = "firstName")
-	private String firstName;
+	@Column(name = "first_name")
+	private String first_name;
 
-	@Column(name = "lastName")
-	private String lastName;
+	@Column(name = "last_name")
+	private String last_name;
 
 	@Column(name = "email")
 	private String email;
@@ -43,10 +43,10 @@ public class User {
 	public User() {
 	}
 
-	public User(Integer id, String firstName, String lastName, String email, Role role) {
+	public User(Integer id, String first_name, String last_name, String email, Role role) {
 		this.id = id;
-		this.firstName = firstName;
-		this.lastName = lastName;
+		this.first_name = first_name;
+		this.last_name = last_name;
 		this.email = email;
 		this.role = role;
 	}
@@ -60,19 +60,19 @@ public class User {
 	}
 
 	public String getFirstName() {
-		return firstName;
+		return first_name;
 	}
 
 	public void setFirstName(String firstName) {
-		this.firstName = firstName;
+		this.first_name = firstName;
 	}
 
 	public String getLastName() {
-		return lastName;
+		return last_name;
 	}
 
 	public void setLastName(String lastName) {
-		this.lastName = lastName;
+		this.last_name = lastName;
 	}
 
 	public String getEmail() {

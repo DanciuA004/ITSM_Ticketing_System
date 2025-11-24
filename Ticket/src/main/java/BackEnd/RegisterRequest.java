@@ -1,6 +1,7 @@
 package BackEnd;
 
 //Simple JavaBean explicitly for JSON binding
+// LEAVE JSON BINDING AS IS. SPRING FREAKS OUT OVER UNDERSCORES
 public class RegisterRequest {
 
 	private String firstName;
