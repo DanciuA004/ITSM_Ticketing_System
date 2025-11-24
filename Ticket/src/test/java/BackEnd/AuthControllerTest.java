@@ -138,4 +138,27 @@ public class AuthControllerTest {
 		verify(userRepository, never()).save(any());
 	}
 
+	@Test
+	public void registerFailsWhenEmailAlreadyExists() throws Exception {
+		String requestBody = """
+				{
+				  "name": "Bob",
+				  "email": "bob@example.com",
+				  "password": "secret123",
+				  "confirm": "secret123"
+				}
+				""";
+
+		User existing = new User();
+		existing.setId(42);
+		existing.setEmail("bob@example.com");
+
+		when(userRepository.findByEmail("bob@example.com")).thenReturn(Optional.of(existing));
+
+		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Email already registered"));
+
+		verify(userRepository, never()).save(any());
+	}
+
 }
