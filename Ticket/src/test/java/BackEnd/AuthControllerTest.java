@@ -186,5 +186,23 @@ public class AuthControllerTest {
 
 		verify(userRepository, never()).save(any());
 	}
+	
+	@Test
+	public void registerFailsLastNameEmpty() throws Exception {
+		String requestBody = """
+				{
+				  "firstName": "fail",
+				  "lastName": "",
+				  "email": "bob@example.com",
+				  "password": "secret123",
+				  "confirm": "secret123"
+				}
+				""";
+
+		mockMvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(requestBody))
+				.andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Last name is required"));
+
+		verify(userRepository, never()).save(any());
+	}
 
 }
