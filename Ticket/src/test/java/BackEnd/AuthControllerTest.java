@@ -14,6 +14,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -44,7 +45,7 @@ public class AuthControllerTest {
 		fake.setId(1);
 		fake.setEmail("test@example.com");
 		fake.setRole(Role.END_USER);
-		fake.setPassword("secret123");
+		fake.setPassword(BCrypt.hashpw("secret123", BCrypt.gensalt()));
 
 		when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(fake));
 
@@ -84,7 +85,7 @@ public class AuthControllerTest {
 		fake.setId(1);
 		fake.setEmail("test@example.com");
 		fake.setRole(Role.END_USER);
-		fake.setPassword("correctpass");
+		fake.setPassword(BCrypt.hashpw("correctpass", BCrypt.gensalt()));
 
 		when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(fake));
 
