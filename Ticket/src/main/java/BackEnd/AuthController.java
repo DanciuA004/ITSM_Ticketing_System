@@ -56,6 +56,10 @@ public class AuthController {
 			return ResponseEntity.badRequest().body(Map.of("message", "First name is required"));
 		}
 		
+		if (req.getLastName() == null || req.getLastName().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Last name is required"));
+		}
+		
 		if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Email is required"));
 		}
