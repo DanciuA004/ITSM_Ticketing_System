@@ -52,9 +52,14 @@ public class AuthController {
 	public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
 
 		// basic required checks
+		if (req.getFirstName() == null || req.getFirstName().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "First name is required"));
+		}
+		
 		if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Email is required"));
 		}
+
 		if (req.getPassword() == null || req.getPassword().trim().isEmpty() || req.getConfirm() == null
 				|| req.getConfirm().trim().isEmpty()) {
 			return ResponseEntity.badRequest().body(Map.of("message", "Password and confirmation are required"));
@@ -73,8 +78,10 @@ public class AuthController {
 
 		// build new user
 		User user = new User();
+		user.setFirstName(req.getFirstName());
+		user.setLastName(req.getLastName());
 		user.setEmail(req.getEmail());
-		user.setRole(Role.END_USER);
+		user.setRole(Role.END_USER); // Forces newly created users to have the USER role by default
 
 		// Implements BCrypt to safely hash passwords
 		String hashed = BCrypt.hashpw(req.getPassword(), BCrypt.gensalt());
