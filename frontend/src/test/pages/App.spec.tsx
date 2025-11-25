@@ -28,4 +28,14 @@ describe('App routing', () => {
 
         expect(screen.getByText('AuthPage')).toBeInTheDocument()
     })
+
+    it('shows HubPage when authenticated and visiting root', () => {
+        localStorage.setItem('auth_token', 'abc123')
+        window.history.pushState({}, '', '/')
+
+        render(<App />)
+
+        expect(screen.getByText('HubPage')).toBeInTheDocument()
+    })
+
 })
