@@ -1,0 +1,75 @@
+package BackEnd;
+
+import java.util.Map;
+import java.util.regex.Pattern;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/tickets")
+public class TicketController {
+
+	private final TicketRepository ticketRepository;
+	
+	// Basic email regex to match frontend: [^@\s]+@[^@\s]+\.[^@\s]+
+    private static final Pattern EMAIL_REGEX =
+            Pattern.compile("[^@\\s]+@[^@\\s]+\\.[^@\\s]+", Pattern.CASE_INSENSITIVE);
+
+
+	public TicketController(TicketRepository ticketRepository) {
+		this.ticketRepository = ticketRepository;
+	}
+
+	@PostMapping
+	public ResponseEntity<?> createTicket(@RequestBody TicketCreateRequest req) {
+
+		// server-side validation for required fields
+		if (req.getTitle() == null || req.getTitle().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Title is required"));
+		}
+
+		if (req.getDescription() == null || req.getDescription().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Description is required"));
+		}
+
+		if (req.getPriority() == null || req.getPriority().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Priority is required"));
+		}
+
+		if (req.getCategory() == null || req.getCategory().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Category is required"));
+		}
+
+		if (req.getEmail() == null || req.getEmail().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "email is required"));
+		}
+		
+		if (!EMAIL_REGEX.matcher(req.getEmail().trim()).matches()) {
+            return ResponseEntity.badRequest().body(Map.of("message", "Please enter a valid email"));
+        }
+		
+		if (req.getType() == null || req.getType().toString().trim().isEmpty()) {
+			return ResponseEntity.badRequest().body(Map.of("message", "Type is required"));
+		}
+
+		// Create the ticket instance and fills it with the data entered by the user
+		Ticket t = new Ticket();
+		t.setTitle(req.getTitle());
+		t.setDescription(req.getDescription());
+		t.setPriority(req.getPriority());
+		t.setCategory(req.getCategory());
+		t.setEmail(req.getEmail());
+
+		// Forces given incident/request param to match enum format
+		t.setType(Type.forceEnum(req.getType()));
+
+		Ticket saved = ticketRepository.save(t);
+
+		// Forces the created ticket to be made successfully then returns it
+		return ResponseEntity.ok(Map.of("ticket", saved));
+	}
+}
