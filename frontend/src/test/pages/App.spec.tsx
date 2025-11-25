@@ -79,5 +79,23 @@ describe('App routing', () => {
         expect(localStorage.getItem('auth_token')).toBeTruthy();
     });
 
+    it('navigates back to AuthPage after logout', async () => {
+        const user = userEvent.setup();
+
+        // start authed
+        localStorage.setItem('auth_token', 'xyz');
+        window.history.pushState({}, '', '/hub');
+
+        render(<App />);
+
+        expect(screen.getByText('Main Hub')).toBeInTheDocument();
+
+        // Click the mocked logout button
+        await user.click(screen.getByRole('button', { name: 'Mock Logout' }));
+
+        expect(screen.getByText('AuthPage')).toBeInTheDocument();
+        expect(localStorage.getItem('auth_token')).toBeNull();
+    });
+
 
 })
