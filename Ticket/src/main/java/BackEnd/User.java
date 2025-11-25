@@ -1,4 +1,5 @@
 package BackEnd;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,76 +14,88 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name="users", schema="users")
+@Table(name = "users", schema = "users")
 public class User {
 
-    @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    public Integer id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	public Integer id;
 
-    @Column(name="first_name")
-    private String firstName;
+	@Column(name = "first_name")
+	private String first_name;
 
-    @Column(name="last_name")
-    private String lastName;
+	@Column(name = "last_name")
+	private String last_name;
 
-    @Column(name="email")
-    private String email;
+	@Column(name = "email")
+	private String email;
 
-    @Column(name="role")
-    @Enumerated(EnumType.STRING)
-    private Role role;
-    
-    @ManyToMany(mappedBy = "assignees")
-    Set<Ticket> tickets_assigned = new HashSet<Ticket>();
+	@Column(name = "role")
+	@Enumerated(EnumType.STRING)
+	private Role role;
 
-    public User() {}
+	@Column(name = "password")
+	private String password;
 
-    public User(Integer id, String firstName, String lastName, String email, Role role) {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.role = role;
-    }
+	@ManyToMany(mappedBy = "assignees")
+	Set<Ticket> tickets_assigned = new HashSet<Ticket>();
 
-    // public Integer getId() {
-    //     return id;
-    // }
+	public User() {
+	}
 
-    // public void setId(Integer id) {
-    //     this.id = id;
-    // }
+	public User(Integer id, String first_name, String last_name, String email, Role role) {
+		this.id = id;
+		this.first_name = first_name;
+		this.last_name = last_name;
+		this.email = email;
+		this.role = role;
+	}
 
-    public String getFirstName() {
-        return firstName;
-    }
+	public Integer getId() {
+		return id;
+	}
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+	public void setId(Integer id) {
+		this.id = id;
+	}
 
-    public String getLastName() {
-        return lastName;
-    }
+	public String getFirstName() {
+		return first_name;
+	}
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+	public void setFirstName(String firstName) {
+		this.first_name = firstName;
+	}
 
-    public String getEmail() {
-        return email;
-    }
+	public String getLastName() {
+		return last_name;
+	}
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+	public void setLastName(String lastName) {
+		this.last_name = lastName;
+	}
 
-    public Role getRole() {
-        return role;
-    }
+	public String getEmail() {
+		return email;
+	}
 
-    public void setRole(Role role) {
-        this.role = role;
-    }
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public Role getRole() {
+		return role;
+	}
+
+	public void setRole(Role role) {
+		this.role = role;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
 }

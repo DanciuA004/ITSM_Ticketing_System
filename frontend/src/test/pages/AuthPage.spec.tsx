@@ -13,8 +13,6 @@ beforeEach(() => {
     vi.restoreAllMocks();
 });
 
-
-
 describe('AuthPage', () => {
     it('Displays Log in and Register tabs, defaulting to Log in', async () => {
         // render() mounts AuthPage in a virtual DOM
@@ -29,7 +27,6 @@ describe('AuthPage', () => {
         expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
     })
 
-
     it('switches to Register when clicking the tab', async () => {
         const user = userEvent.setup() // simulates user behaviour (clicks, typing, etc.)
         render(<AuthPage />)
@@ -38,7 +35,8 @@ describe('AuthPage', () => {
         await user.click(screen.getByRole('button', { name: /register/i }))
 
         // after switching tabs, Register form should appear
-        expect(screen.getByLabelText(/full name/i)).toBeInTheDocument()
+        expect(screen.getByLabelText(/first name/i)).toBeInTheDocument()
+        expect(screen.getByLabelText(/last name/i)).toBeInTheDocument()
         expect(screen.getByLabelText(/confirm password/i)).toBeInTheDocument()
     })
 
@@ -46,7 +44,7 @@ describe('AuthPage', () => {
         const user = userEvent.setup()
         render(<AuthPage />)
 
-        // simulate user clicking sign in, then submutting without entering info
+        // simulate user clicking sign in, then submitting without entering info
         await user.click(screen.getByRole('button', { name: /sign in/i }))
         await user.click(screen.getByRole('button', { name: /submit sign in/i }))
 
@@ -54,7 +52,6 @@ describe('AuthPage', () => {
         expect(screen.getByText(/email is required/i)).toBeInTheDocument()
         expect(screen.getByText(/password is required/i)).toBeInTheDocument()
     })
-
 
     it('validates register fields and confirms password match', async () => {
         const user = userEvent.setup()
@@ -65,10 +62,10 @@ describe('AuthPage', () => {
         await user.click(screen.getByRole('button', { name: /create account/i }))
 
         // expects user detail fields to be displayed
-        expect(screen.getByText(/name is required/i)).toBeInTheDocument()
+        expect(screen.getByText(/first name is required/i)).toBeInTheDocument()
+        expect(screen.getByText(/last name is required/i)).toBeInTheDocument()
         expect(screen.getByText(/email is required/i)).toBeInTheDocument()
         expect(screen.getByText(/password is required/i)).toBeInTheDocument()
-
 
         // enter different passwords
         await user.type(screen.getByLabelText(/input password/i), 'password123')
@@ -82,13 +79,14 @@ describe('AuthPage', () => {
         // start session with userEvent
         const user = userEvent.setup()
 
-        /* vi (via Vitest) is a global mock utility object. 
-            fn makes a mock function. Does nothing by default but records when/how it's called */
         const onAuth = vi.fn()
-        /* mocks network response; thinks server replied { token, user } with 200. 
-            Watches real fetch function but allows intercepting/control. */
         const fetchMock = vi.spyOn(global, 'fetch' as any)
-        fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ token: 't0k3n', user: { id: 1 } }), { status: 200 }))
+        fetchMock.mockResolvedValueOnce(
+            new Response(
+                JSON.stringify({ token: 't0k3n', user: { id: 1 } }),
+                { status: 200 }
+            )
+        )
 
         // simulates entering details and logging in
         render(<AuthPage onAuth={onAuth as any} />)
@@ -102,11 +100,11 @@ describe('AuthPage', () => {
         expect(onAuth).toHaveBeenCalled()
     })
 
-
     it('shows server error on failed login', async () => {
         const user = userEvent.setup()
-        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(new Response(JSON.stringify({ error: 'Invalid' }), { status: 401 }))
-
+        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(
+            new Response(JSON.stringify({ error: 'Invalid' }), { status: 401 })
+        )
 
         render(<AuthPage />)
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
@@ -132,7 +130,8 @@ describe('AuthPage', () => {
         await user.click(screen.getByRole('button', { name: /register/i }))
 
         // simulates successful register
-        await user.type(screen.getByLabelText(/full name/i), 'bob')
+        await user.type(screen.getByLabelText(/first name/i), 'bob')
+        await user.type(screen.getByLabelText(/last name/i), 'smith')
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
         await user.type(screen.getByLabelText(/input password/i), 'secret123')
         await user.type(screen.getByLabelText(/confirm password/i), 'secret123')
@@ -161,7 +160,8 @@ describe('AuthPage', () => {
         // Switch to Register tab
         await user.click(screen.getByRole('button', { name: /register/i }))
 
-        await user.type(screen.getByLabelText(/full name/i), 'bob')
+        await user.type(screen.getByLabelText(/first name/i), 'bob')
+        await user.type(screen.getByLabelText(/last name/i), 'smith')
         await user.type(screen.getByLabelText(/email/i), 'a@b.com')
         await user.type(screen.getByLabelText(/input password/i), 'secret123')
         await user.type(screen.getByLabelText(/confirm password/i), 'secret123')
@@ -179,7 +179,7 @@ describe('AuthPage', () => {
         )
         render(<AuthPage />)
 
-        // simulate user clicking sign in, then submutting wrong email format
+        // simulate user clicking sign in, then submitting wrong email format
         await user.click(screen.getByRole('button', { name: /sign in/i }))
 
         await user.type(screen.getByLabelText(/email/i), 'wrong')
@@ -202,7 +202,8 @@ describe('AuthPage', () => {
         await user.click(screen.getByRole('button', { name: /register/i }))
 
         // enter incorrect email format
-        await user.type(screen.getByLabelText(/full name/i), 'bob')
+        await user.type(screen.getByLabelText(/first name/i), 'bob')
+        await user.type(screen.getByLabelText(/last name/i), 'smith')
         await user.type(screen.getByLabelText(/email/i), 'wrong')
         await user.type(screen.getByLabelText(/input password/i), 'secret123')
         await user.type(screen.getByLabelText(/confirm password/i), 'secret123')
