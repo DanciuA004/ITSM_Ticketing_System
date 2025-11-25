@@ -15,6 +15,8 @@ public class SecurityConfig {
 	@Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+            .sessionManagement(httpSecuritySessionManagementConfigurer -> 
+            httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests((requests) -> requests
                 .requestMatchers("/login", "/register").permitAll()
@@ -31,6 +33,4 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
-    // UserDetailsService bean would go here, connecting to the user repository
 }
