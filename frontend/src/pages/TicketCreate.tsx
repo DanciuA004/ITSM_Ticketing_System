@@ -104,7 +104,7 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
             </form>
 
             {/* Button to navigate to authentication page */ }
-            <NavButton to="/auth" label="Go to authentication page" />
+            <NavButton to="/hub" label="Go to the main hub" />
         </div>
     );
 }
