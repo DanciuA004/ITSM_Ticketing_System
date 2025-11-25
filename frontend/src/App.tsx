@@ -14,12 +14,12 @@ export default function App() {
     const [authed, setAuthed] = useState(() => !!localStorage.getItem('auth_token'))
 
     function handleAuth(_payload: any) {
-        // AuthPage itself sets the token; here we just track "I’m logged in"
+        // AuthPage sets token; we can flip it for development
         setAuthed(true)
     }
 
     function handleLogout() {
-        // HubPage will clear localStorage in its own logout handler
+        localStorage.removeItem('auth_token')
         setAuthed(false)
     }
 
@@ -28,7 +28,13 @@ export default function App() {
             <Routes>
                 <Route
                     path="/auth"
-                    element={<AuthPage onAuth={handleAuth} />}
+                    element={
+                        authed ? (
+                            <Navigate to="/hub" replace />
+                        ) : (
+                            <AuthPage onAuth={handleAuth} />
+                        )
+                    }
                 />
 
                 <Route
@@ -53,7 +59,7 @@ export default function App() {
                     }
                 />
 
-                {/* default / catch-all: decide based on authed */}
+                {/* default / catch-all */}
                 <Route
                     path="*"
                     element={
