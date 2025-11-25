@@ -1,5 +1,6 @@
 package BackEnd;
 
+import java.util.List;
 // import java.util.HashMap;
 // import java.util.Map;
 import java.util.Optional;
@@ -10,6 +11,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.jpa.repository.NativeQuery;
+import org.springframework.data.jpa.repository.Query;
 
 @RestController
 @Service
@@ -66,6 +69,14 @@ public class UserManager {
 
         return res;
     }
+    
+    @RequestMapping("/user/assignees")
+    List<Ticket> findAssignees(){
+    	return repository.findAssignees();
+    }
+    
+    //Query q = repository.createNamedQuery();
+    
 
     public void setDataSource(DataSource dataSource) {
         //this.table = new NamedParameterJdbcTemplate(dataSource);
