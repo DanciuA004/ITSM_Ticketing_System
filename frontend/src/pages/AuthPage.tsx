@@ -2,7 +2,6 @@
 import TextField from '../components/TextField'
 import PasswordField from '../components/PasswordField'
 import Tabs from '../components/Tabs'
-import NavButton from '../components/NavButton'
 
 /* set a payload 'onAuth' that can be safely called whenever 
     notifications are needed and want to be observed.
@@ -179,9 +178,6 @@ export default function AuthPage({ onAuth }: { onAuth?: (payload: any) => void }
                         </form>
                     </>
                 )}
-
-                {/* Button to navigate to ticket creation page */}
-                <NavButton to="/tickets/new" label="Go to TicketCreate" />
             </div>
         </div>
     )
