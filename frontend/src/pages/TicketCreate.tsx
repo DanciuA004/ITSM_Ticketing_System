@@ -59,52 +59,137 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
     }
 
     return (
-        <div>
-            <form onSubmit={handleSubmit}>
-                {/* reusable input for the ticket title */}
-                <TextField id="t-title" label="Title" value={title} onChange={setTitle} ariaInvalid={!!err.title} />
-                {err.title && <p role="alert">{err.title}</p>}
+        <div className="flex flex-col min-h-screen min-w-screen items-center justify-center space-y-6 bg-purple-100">
+            <div className="flex flex-col items-center justify-center space-y-6 rounded-2xl bg-white m-6 p-6">
 
-                {/* multi line area for description */}
-                <div>
-                    <label htmlFor="t-desc">Description</label>
-                    <textarea id="t-desc" value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!err.description} />
-                    {err.description && <p role="alert">{err.description}</p>}
-                </div>
+                <h1 className="text-3xl text-black">Create Ticket</h1>
 
-                {/* dropdown for ticket type (Incident / Request) */}
-                <div>
-                    <label htmlFor="t-type">Type</label>
-                    <select id="t-type" value={type} onChange={(e) => setType(e.target.value as any)}>
-                        <option>Incident</option>
-                        <option>Request</option>
-                    </select>
-                </div>
+                <form
+                    className="flex flex-col items-center justify-center space-y-6"
+                    onSubmit={handleSubmit}
+                >
 
-                {/* dropdown for ticket priority (P1–P3) */}
-                <div>
-                    <label htmlFor="t-priority">Priority</label>
-                    <select id="t-priority" value={priority} onChange={(e) => setPriority(e.target.value as any)}>
-                        <option>P1</option>
-                        <option>P2</option>
-                        <option>P3</option>
-                    </select>
-                </div>
+                    {/* Title */}
+                    <TextField
+                        className="text-2xl text-black m-6"
+                        id="t-title"
+                        label="Title"
+                        value={title}
+                        onChange={setTitle}
+                        ariaInvalid={!!err.title}
+                    />
+                    {err.title && (
+                        <p className="text-black m-3" role="alert">
+                            {err.title}
+                        </p>
+                    )}
 
-                {/* reusable input for Category & Contact Email */}
-                <TextField id="t-category" label="Category" value={category} onChange={setCategory} />
-                <TextField id="t-email" label="Contact Email" value={email} onChange={setEmail} ariaInvalid={!!err.email} />
-                {err.email && <p role="alert">{err.email}</p>}
+                    {/* Description */}
+                    <div className="flex flex-col items-center">
+                        <label
+                            htmlFor="t-desc"
+                            className="text-2xl text-black m-2"
+                        >
+                            Description
+                        </label>
+                        <textarea
+                            id="t-desc"
+                            className="border rounded p-2 w-64 h-32"
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            aria-invalid={!!err.description}
+                        />
+                        {err.description && (
+                            <p className="text-black m-3" role="alert">
+                                {err.description}
+                            </p>
+                        )}
+                    </div>
 
-                {/* submit button*/}
-                {serverMsg && <p role="alert">{serverMsg}</p>}
-                <button type="submit" disabled={submitting}>
-                    {submitting ? 'Creating…' : 'Create Ticket'}
-                </button>
-            </form>
+                    {/* Type */}
+                    <div className="flex flex-col items-center">
+                        <label
+                            htmlFor="t-type"
+                            className="text-2xl text-black m-2"
+                        >
+                            Type
+                        </label>
+                        <select
+                            id="t-type"
+                            className="border rounded p-2 w-64"
+                            value={type}
+                            onChange={(e) => setType(e.target.value as any)}
+                        >
+                            <option>Incident</option>
+                            <option>Request</option>
+                        </select>
+                    </div>
 
-            {/* Button to navigate to authentication page */ }
-            <NavButton to="/hub" label="Go to the main hub" />
+                    {/* Priority */}
+                    <div className="flex flex-col items-center">
+                        <label
+                            htmlFor="t-priority"
+                            className="text-2xl text-black m-2"
+                        >
+                            Priority
+                        </label>
+                        <select
+                            id="t-priority"
+                            className="border rounded p-2 w-64"
+                            value={priority}
+                            onChange={(e) => setPriority(e.target.value as any)}
+                        >
+                            <option>P1</option>
+                            <option>P2</option>
+                            <option>P3</option>
+                        </select>
+                    </div>
+
+                    {/* Category */}
+                    <TextField
+                        className="text-2xl text-black m-6"
+                        id="t-category"
+                        label="Category"
+                        value={category}
+                        onChange={setCategory}
+                    />
+
+                    {/* Email */}
+                    <TextField
+                        className="text-2xl text-black m-6"
+                        id="t-email"
+                        label="Contact Email"
+                        value={email}
+                        onChange={setEmail}
+                        ariaInvalid={!!err.email}
+                    />
+                    {err.email && (
+                        <p className="text-black m-3" role="alert">
+                            {err.email}
+                        </p>
+                    )}
+
+                    {/* Server Message */}
+                    {serverMsg && (
+                        <p className="text-black m-3" role="alert">
+                            {serverMsg}
+                        </p>
+                    )}
+
+                    {/* Submit */}
+                    <button
+                        type="submit"
+                        className="px-6 py-3 bg-purple-300 text-white rounded-lg shadow"
+                        disabled={submitting}
+                    >
+                        {submitting ? 'Creating…' : 'Create Ticket'}
+                    </button>
+                </form>
+
+                {/* Back to hub */}
+                <NavButton to="/hub" label="Go to the main hub" />
+            </div>
         </div>
     );
+
 }
