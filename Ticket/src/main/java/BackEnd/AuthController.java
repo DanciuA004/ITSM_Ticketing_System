@@ -98,8 +98,8 @@ public class AuthController {
 	}
 	
 	@RequestMapping("assigned")
-    List<Ticket> findAssignees(){
-    	return userRepository.findAssignees();
+    List<Ticket> findAssignees(@RequestParam ("user") Integer user){
+    	return userRepository.findAssignees(user);
     }
 
 
