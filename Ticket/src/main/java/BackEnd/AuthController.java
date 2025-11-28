@@ -1,5 +1,6 @@
 package BackEnd;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -95,5 +96,11 @@ public class AuthController {
 
 		return ResponseEntity.ok(Map.of("message", "Registration successful", "user", saved));
 	}
+	
+	@RequestMapping("assigned")
+    List<Ticket> findAssignees(){
+    	return userRepository.findAssignees();
+    }
+
 
 }
