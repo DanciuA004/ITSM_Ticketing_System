@@ -3,8 +3,11 @@ package BackEnd;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.Optional;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -192,5 +195,76 @@ public class TicketControllerTest {
 
 		// make sure we never try to save an invalid ticket
 		verify(ticketRepository, never()).save(any());
+	}
+
+	@Test
+	public void findTicketById() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		Ticket saved = new Ticket();
+		saved.setId(5);
+		saved.setTitle("Printer broken");
+
+		when(ticketRepository.findById((long) 5).thenReturn(Optional.of(t)));
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody));
+		mockMvc.perform(get("/api/tickets/{id}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.ticket.id").value(5));
+	}
+
+	@Test
+	public void findTicketByEmail() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		Ticket saved = new Ticket();
+		
+		when(ticketRepository.findByEmail("student@example.com").thenReturn(Optional.of(t)));
+		
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody));
+		mockMvc.perform(get("/api/tickets"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.ticket.email").value("student@example.com"));
+	}
+
+	@Test
+	public void findTicketByTitle() throws Exception {
+		String requestBody = """
+				{
+				    "title": "Printer broken",
+				    "description": "Cannot print in lab 3",
+				    "priority": "P1",
+				    "type": "INCIDENT",
+				    "category": "Hardware",
+				    "email": "student@example.com"
+				}
+				""";
+
+		Ticket saved = new Ticket();
+
+		when(ticketRepository.findByTitleContainingIgnoreCase("printer broken").thenReturn(Optional.of(t)));
+
+		mockMvc.perform(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content(requestBody));
+		mockMvc.perform(get("/api/tickets"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.ticket.title").value("Printer broken"));
 	}
 }

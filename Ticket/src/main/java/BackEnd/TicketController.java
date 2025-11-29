@@ -1,13 +1,19 @@
 package BackEnd;
 
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import org.apache.catalina.connector.Response;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -71,5 +77,46 @@ public class TicketController {
 
 		// Forces the created ticket to be made successfully then returns it
 		return ResponseEntity.ok(Map.of("ticket", saved));
+	}
+
+	@GetMapping("/{id}")
+	public ResponseEntity<?> getTicketById(@PathVariable Long id) {
+
+		return ticketRepository.findById(id)
+			.<ResponseEntity<?>>map(t -> ResponseEntity.ok(Map.of("ticket", t)))
+			.orElseGet(() -> ResponseEntity.status(404)
+				.body(Map.of("message", "Ticket not found.")));
+	}
+	
+	@GetMapping
+	public ResponseEntity<?> searchTickets(
+		@RequestParam(required = false) String email,
+		@RequestParam(required = false) String title) {
+
+		if (email == null && title == null) {
+			List<Ticket> all = ticketRepository.findAll();
+
+			return ResponseEntity.ok(Map.of("tickets", all));
+		}
+
+		if (email != null && title == null) {
+			List<Ticket> byEmail = ticketRepository.findByEmail(email);
+			
+			return ResponseEntity.ok(Map.of("tickets", byEmail));
+		}
+
+		if (email == null && title != null) {
+			List<Ticket> byTitle = ticketRepository.findByTitleContainingIgnoreCase(title);
+
+			return ResponseEntity.ok(Map.of("tickets", byTitle));
+		}
+
+		List<Ticket> filtered = ticketRepository
+			.findByEmail(email).stream()
+			.filter(t -> t.getTitle() != null &&
+				t.getTitle().toLowerCase().contains(title.toLowerCase()))
+				.toList();
+		
+		return ResponseEntity.ok(Map.of("tickets", filtered));		
 	}
 }
