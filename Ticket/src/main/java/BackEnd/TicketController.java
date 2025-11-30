@@ -80,18 +80,15 @@ public class TicketController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<?> getTicketById(@PathVariable Long id) {
+	public ResponseEntity<?> getTicketById(@PathVariable("id") Integer id) {
 
-		return ticketRepository.findById(id)
-			.<ResponseEntity<?>>map(t -> ResponseEntity.ok(Map.of("ticket", t)))
-			.orElseGet(() -> ResponseEntity.status(404)
-				.body(Map.of("message", "Ticket not found.")));
+		return ticketRepository.findById(id).<ResponseEntity<?>>map(t -> ResponseEntity.ok(Map.of("ticket", t)))
+			.orElseGet(() -> ResponseEntity.status(404).body(Map.of("message", "Ticket not found.")));
 	}
 	
 	@GetMapping
-	public ResponseEntity<?> searchTickets(
-		@RequestParam(required = false) String email,
-		@RequestParam(required = false) String title) {
+	public ResponseEntity<?> searchTickets(@RequestParam(name = "email", required = false) String email,
+		@RequestParam(name = "title", required = false) String title) {
 
 		if (email == null && title == null) {
 			List<Ticket> all = ticketRepository.findAll();
@@ -111,11 +108,8 @@ public class TicketController {
 			return ResponseEntity.ok(Map.of("tickets", byTitle));
 		}
 
-		List<Ticket> filtered = ticketRepository
-			.findByEmail(email).stream()
-			.filter(t -> t.getTitle() != null &&
-				t.getTitle().toLowerCase().contains(title.toLowerCase()))
-				.toList();
+		List<Ticket> filtered = ticketRepository.findByEmail(email).stream()
+			.filter(t -> t.getTitle() != null && t.getTitle().toLowerCase().contains(title.toLowerCase())).toList();
 		
 		return ResponseEntity.ok(Map.of("tickets", filtered));		
 	}
