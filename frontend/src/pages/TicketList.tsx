@@ -1,3 +1,4 @@
+import NavButton from "../components/NavButton";
 import TextField from "../components/TextField";
 
 export default function TicketList() {
@@ -7,6 +8,7 @@ export default function TicketList() {
             <div>
                 <h1 className="text-3xl text-black">Ticket List</h1>
                 
+                    {/* Search Bar */}
                     <TextField
                         id="search"
                         variant="outlined"
@@ -14,16 +16,13 @@ export default function TicketList() {
                         label="Search"
                     />
 
+                    {/* Div to hold list of tickets */}
                     <div data-testid="List view">
                          
                     </div>
 
-                    <button
-                        type="button"
-                        data-testid="button2"
-                    >
-                        Go to the main hub
-                    </button>
+                    {/* Back to hub */}
+                    <NavButton to="/hub" label="Go to the main hub" />
             </div>
         </div>
     );

@@ -9,6 +9,7 @@ import {
 import AuthPage from './pages/AuthPage'
 import HubPage from './pages/HubPage'
 import TicketCreate from './pages/TicketCreate'
+import TicketList from './pages/TicketList'
 
 export default function App() {
     const [authed, setAuthed] = useState(() => !!localStorage.getItem('auth_token'))
@@ -53,6 +54,17 @@ export default function App() {
                     element={
                         authed ? (
                             <TicketCreate />
+                        ) : (
+                            <Navigate to="/auth" replace />
+                        )
+                    }
+                />
+
+                <Route
+                    path="/tickets/list"
+                    element={
+                        authed ? (
+                            <TicketList/>
                         ) : (
                             <Navigate to="/auth" replace />
                         )
