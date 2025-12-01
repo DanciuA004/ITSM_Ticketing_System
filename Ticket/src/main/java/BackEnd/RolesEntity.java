@@ -18,4 +18,7 @@ public class RolesEntity {
   @Column(name="role_name")
   private String name;
   
+  public String getName() {
+    return name;
+  }
 }
