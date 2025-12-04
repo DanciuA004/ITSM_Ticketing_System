@@ -61,3 +61,7 @@ pnpm-debug.log*
 
 # Ignore meta deta
 /.metadata/
+settings.json
+Ticket/.classpath
+Ticket/.project
+org.eclipse.jdt.core.prefs
