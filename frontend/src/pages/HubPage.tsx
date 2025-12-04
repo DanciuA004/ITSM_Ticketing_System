@@ -29,6 +29,9 @@ export default function HubPage({ onLogout }: HubPageProps) {
                     {/* button to go to ticket creation */}
                     <NavButton to="/tickets/new" label="Create Ticket" />
 
+                    {/* button to go to ticket list */}
+                    <NavButton to="/tickets/list" label="View Tickets" />
+
                     {/* logout button */}
                     <button
                         type="button"

@@ -60,4 +60,18 @@ pnpm-debug.log*
 .idea/
 
 # Ignore meta deta
+.project
+
 /.metadata/
+settings.json
+Ticket/.classpath
+Ticket/.project
+Ticket/.settings
+Ticket/bin/
+org.eclipse.jdt.core.prefs
+
+Ticket/target/
+
+*.vscode
+*.settings
+*.plugins

@@ -14,7 +14,7 @@ beforeEach(() => {
 });
 
 describe('HubPage', () => {
-    it('Ensures a heading, logout, and ticket create button appear on the page', () => {
+    it('Ensures a heading, logout, ticket create and ticket list button appear on the page', () => {
         render(<HubPage />);
 
         // hub heading
@@ -24,6 +24,11 @@ describe('HubPage', () => {
         const ticketBtn = screen.getByRole('button', { name: /create ticket/i });
         expect(ticketBtn).toBeInTheDocument();
         expect(ticketBtn).toHaveAttribute('data-to', '/tickets/new');
+
+        // ticket list navigation button
+        const ticketListBtn = screen.getByRole('button', { name: /view tickets/i });
+        expect(ticketListBtn).toBeInTheDocument();
+        expect(ticketListBtn).toHaveAttribute('data-to', '/tickets/list');
 
         // logout button
         expect(screen.getByRole('button', { name: /log out/i })).toBeInTheDocument();
