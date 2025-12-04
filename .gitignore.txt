@@ -58,3 +58,15 @@ pnpm-debug.log*
 # VS Code or IDE settings
 .vscode/
 .idea/
+
+/.metadata/
+settings.json
+Ticket/.classpath
+Ticket/.project
+org.eclipse.jdt.core.prefs
+
+Ticket/target/
+
+*.vscode
+*.settings
+*.plugins
