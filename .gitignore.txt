@@ -59,10 +59,14 @@ pnpm-debug.log*
 .vscode/
 .idea/
 
+.project
+
 /.metadata/
 settings.json
 Ticket/.classpath
 Ticket/.project
+Ticket/.settings
+Ticket/bin/
 org.eclipse.jdt.core.prefs
 
 Ticket/target/
