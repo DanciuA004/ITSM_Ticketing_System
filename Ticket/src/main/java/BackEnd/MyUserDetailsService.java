@@ -1,6 +1,5 @@
 package BackEnd;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -23,16 +22,16 @@ public class MyUserDetailsService implements UserDetailsService {
   @Autowired
   private UserRepository userRepository;
 
-  @Autowired
-    private RoleRepository roleRepository;
+  // @Autowired
+  // private RoleRepository roleRepository;
 
   @Override
   public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
     User user = userRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("Username not found"));
-    return new User(user.getFirstName(), mapRolesToAuthorities(user.getRole()));
+    return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(), mapRolesToAuthorities(Arrays.asList(user.getRole())));
   }
 
-  private Collection<GrantedAuthority> mapRolesToAuthorities(List<RolesEntity> roles) {
-    return roles.stream().map(role -> new SimpleGrantedAuthority(role.getName())).collect(Collectors.toList());
+  private Collection<GrantedAuthority> mapRolesToAuthorities(List<Role> roles) {
+    return roles.stream().map(role -> new SimpleGrantedAuthority(role.name())).collect(Collectors.toList());
   }
 }
