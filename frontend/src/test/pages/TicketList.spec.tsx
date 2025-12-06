@@ -1,29 +1,11 @@
 import { render,screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import TicketList from '../../pages/TicketList';
-import { getList } from '../../pages/TicketList';
+import TicketList, { getList, getTickets } from '../../pages/TicketList';
  
 /* Mock NavButton as normal button to retrieve from screen */
 vi.mock('../../components/NavButton', () => ({
     default: (props: any) => <button data-to={props.to}>{props.label}</button>,
 }));
-
-vi.mock('../../pages/TicketList', () => ({
-    getList: vi.fn(() =>
-            Promise.resolve({
-            json: () => Promise.resolve(                
-                {
-                id: 1,
-                title: 'Title 4',
-                associated_end_user: 'User3',
-                ticket_type: 'INCIDENT',
-                category: 'Fault',
-                priority: 'P1',
-                email: 'user@gmail.com'
-                },),
-            }),
-        )
-}))
 
 beforeEach(() => {
     localStorage.clear();
@@ -36,7 +18,7 @@ describe('TicketList', () => {
         expect(screen.getByRole('heading', { name: /Ticket List/i })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Go to the main hub/i })).toBeInTheDocument();
         expect(screen.getByLabelText(/Search/i)).toBeInTheDocument();
-        expect(screen.getByTestId("List view")).toBeInTheDocument();
+        expect(screen.getByText("List View")).toBeInTheDocument();
     });
 
     it('Test ability to get to main hub from ticket list page', () => {
@@ -46,13 +28,6 @@ describe('TicketList', () => {
     });
 
     it('Test displaying list of tickets from database', async () => {
-
-        { /* Part of test code from: https://stevekinney.com/courses/testing/mocking-fetch-and-network-requests */}
-        render(<TicketList />);
-
-        {/* Waits until call to backend is made and ticket information is displayed*/}
-        await screen.findByText('Title 1');
-
         const listResponse = [
             {
             id: 1,
@@ -62,13 +37,25 @@ describe('TicketList', () => {
             category: 'Fault',
             priority: 'P1',
             email: 'user@gmail.com'
-            },
+            }
         ]
+        
+        /* Use vitest to return the mocked response when fetch is called */
+        vi.spyOn(global, 'fetch' as any).mockResolvedValueOnce(
+            new Response(JSON.stringify(listResponse))
+        );
 
-        const result = await getList();
-        expect(result).toEqual(listResponse);
-        expect(getList).toHaveBeenCalledTimes(1);
+        render(<TicketList />);
 
+        /* Waits until call to backend is made and ticket information is displayed */
+        await screen.findByText('Title 4');
 
+        /* Check all data is displayed and the fetch response is same as mocked value */
+        expect(screen.findAllByText('Title 4')).toBeInTheDocument;
+        expect(getTickets()).toStrictEqual(listResponse);
+        expect(fetch).toBeCalledTimes(1);
+        
     });
+
+    
 });
