@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import NavButton from "../components/NavButton";
 import TextField from "../components/TextField";
-let ticketList = [{id: 0, title:""}];
-let filteredList = [{id: 0, title:""}];
+let ticketList = [{id: 0, title: "", type: null, description: null, priority: null}];
+let filteredList = [{id: 0, title: "", type: null, description: null, priority: null}];
 
 /**
  * Getter function used for testing.
@@ -48,11 +48,17 @@ export default function TicketList() {
         let ticketArr = Object.values(tickets);
         ticketList = ticketArr;
         return (
-            <ul>
+            <table>
+            <tr>
+                <th>Title</th>
+                <th>Type</th>
+                <th>Priority</th>
+            </tr>
             {ticketList.map((ticket) => (
-            <li key={ticket.id}>{ticket.title}</li>
+            <><tr><th>{ticket.title}</th><th>{ticket.type}</th><th>{ticket.priority}</th></tr></>
             ))}
-            </ul>);
+            </table>
+            );
     }
 
     /**
@@ -62,18 +68,50 @@ export default function TicketList() {
     function updateList(str: any){
         filteredList = ticketList.filter(ticket => ticket.title.toLowerCase().includes(str.toString().toLowerCase()));
         const list = document.getElementById("List");
+        const table = document.createElement('table');
 
-        if(filteredList.length == 0){
+        let row = document.createElement('tr');
+        let title = document.createElement('th');
+        let type = document.createElement('th');
+        let priority = document.createElement('th');
+        title.textContent = "Title";
+        type.textContent = "Type";
+        priority.textContent = "Priority"
+
+        row.appendChild(title);
+        row.appendChild(type);
+        row.appendChild(priority);
+
+        table.appendChild(row);
+
+        if(filteredList.length == 0 && list != null){
+            const notFound = document.createElement('p');
+            notFound.textContent = "No tickets found";
+            list.innerHTML = "";
+            list.append(notFound);
             
         } else if (list != null){
             list.innerHTML = "";
             filteredList.forEach (ticket =>             
             {
-            const li = document.createElement('li');
-            li.textContent = ticket.title;
-            list.appendChild(li);
+            row = document.createElement('tr');
+            title = document.createElement('th');
+            type = document.createElement('th');
+            priority = document.createElement('th');
+
+            title.textContent = ticket.title;
+            type.textContent = ticket.type;
+            priority.textContent = ticket.priority;
+
+            row.appendChild(title);
+            row.appendChild(type);
+            row.appendChild(priority);
+
+            table.appendChild(row);
             });
+            list.appendChild(table);
         }
+
 
     }
 
