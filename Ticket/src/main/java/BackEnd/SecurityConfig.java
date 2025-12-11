@@ -28,8 +28,9 @@ public class SecurityConfig {
 		http
 			.sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer
 				.sessionCreationPolicy(SessionCreationPolicy.ALWAYS)).csrf(csrf -> csrf.disable())
-				.authorizeHttpRequests((requests) -> requests.requestMatchers("/login", "/register").permitAll()
+				.authorizeHttpRequests((requests) -> requests.requestMatchers("/login", "/register", "/api/auth/**", "/api/tickets/**").permitAll()
 						.anyRequest().authenticated())
+				
 				.formLogin((form) -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll())
 				.logout((logout) -> logout.permitAll())
 		// 1) Enable CORS support
