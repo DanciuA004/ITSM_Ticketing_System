@@ -94,7 +94,7 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
                         </label>
                         <textarea
                             id="t-desc"
-                            className="border rounded p-2 w-64 h-32"
+                            className="border rounded p-2 w-64 h-32 text-black m-2"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             aria-invalid={!!err.description}
@@ -116,7 +116,7 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
                         </label>
                         <select
                             id="t-type"
-                            className="border rounded p-2 w-64"
+                            className="border rounded p-2 w-64 text-black m-2"
                             value={type}
                             onChange={(e) => setType(e.target.value as any)}
                         >
@@ -135,7 +135,7 @@ export default function TicketCreate({ onCreate }: { onCreate?: (payload: any) =
                         </label>
                         <select
                             id="t-priority"
-                            className="border rounded p-2 w-64"
+                            className="border rounded p-2 w-64 text-black m-2"
                             value={priority}
                             onChange={(e) => setPriority(e.target.value as any)}
                         >
