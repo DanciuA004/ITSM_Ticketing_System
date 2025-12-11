@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import NavButton from "../components/NavButton";
 import { DataGrid } from "@mui/x-data-grid/DataGrid";
 import Paper from "@mui/material/Paper";
-let ticketList = [{ id: 0, title: "", type: null, description: null, priority: null, category: null, endUser: null }];
+let ticketList = [{ id: 0, title: "", type: null, description: null, priority: null, category: null, email: null }];
 
 /**
  * Getter function used for testing.
@@ -22,7 +22,7 @@ export default function TicketList() {
      * @returns Loading if list is loading, Error message if an error occurs or table of tickets.
      */
     function getList() {
-        const [tickets, setTickets] = useState([{ id: 0, title: "", type: null, description: null, priority: null, category: null, endUser: null }]);
+        const [tickets, setTickets] = useState([{ id: 0, title: "", type: null, description: null, priority: null, category: null, email: null }]);
         const [state, setState] = useState(true);
         const [error, setError] = useState("");
 
@@ -62,7 +62,7 @@ export default function TicketList() {
             { field: 'title', headerName: 'Title', width: (width - 75) / 5 },
             { field: 'type', headerName: 'Type', width: (width - 75) / 5 },
             { field: 'priority', headerName: 'Priority', width: (width - 75) / 5 },
-            { field: 'endUser', headerName: 'End User', width: (width - 75) / 5 },
+            { field: 'email', headerName: 'User Email', width: (width - 75) / 5 },
             { field: 'category', headerName: 'Category', width: (width - 75) / 5 }
         ];
 
