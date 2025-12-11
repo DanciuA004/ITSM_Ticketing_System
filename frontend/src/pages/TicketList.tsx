@@ -26,9 +26,9 @@ export default function TicketList() {
         const [state, setState] = useState(true);
         const [error, setError] = useState("");
 
-        {/* part of code used from: https://dev.to/elfrontend/how-to-fetch-data-in-react-5-methods-compared-55nf */ }
+        /* { Some code below used from: https://dev.to/elfrontend/how-to-fetch-data-in-react-5-methods-compared-55nf } */ 
 
-        {/* Fetch list of tickets from backend */ }
+        /* Fetch list of tickets from backend */ 
         useEffect(() => {
             fetch('/api/tickets', {
                 method: 'GET'
@@ -39,10 +39,10 @@ export default function TicketList() {
                 .catch((err) => setError(err));
         }, []);
 
-        /* { If fetch not done yet present loading } */
+        /* If fetch not done yet present loading */
         if (state) { return "Loading Tickets" }
 
-        /* { If error in fetch present error } */
+        /* If error in fetch present error */
         if (error != "") { return "Error: ${error}" }
 
         let ticketArr = Object.values(tickets);
@@ -89,7 +89,7 @@ export default function TicketList() {
 
     }
 
-    // initialise the list of all tickets through one fetch
+    /* initialise the list of all tickets through one fetch */
     let display = getList();
 
     return (
