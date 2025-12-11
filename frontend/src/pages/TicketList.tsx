@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import NavButton from "../components/NavButton";
-import TextField from "../components/TextField";
-let ticketList = [{id: 0, title: "", type: null, description: null, priority: null}];
-let filteredList = [{id: 0, title: "", type: null, description: null, priority: null}];
+import { DataGrid } from "@mui/x-data-grid/DataGrid";
+import Paper from "@mui/material/Paper";
+let ticketList = [{id: 0, title: "", type: null, description: null, priority: null, category: null, endUser: null}];
 
 /**
  * Getter function used for testing.
@@ -18,11 +18,11 @@ export function getTickets(){
 export default function TicketList() {
     
     /**
-     * Fetches list of tickets from backend and formats json into unordered list.
-     * @returns Loading if list is loading, Error message if an error occurs or List of tickets if successful
+     * Fetches list of tickets from backend and formats json into table for webpage.
+     * @returns Loading if list is loading, Error message if an error occurs or table of tickets.
      */
     function getList(){
-        const [tickets, setTickets] = useState([{id: 0, title: "", type: null, description: null, priority: null}]);
+        const [tickets, setTickets] = useState([{id: 0, title: "", type: null, description: null, priority: null, category: null, endUser: null}]);
         const [state, setState] = useState(true);
         const [error, setError] = useState("");
 
@@ -39,79 +39,53 @@ export default function TicketList() {
             .catch((err) => setError(err));
         }, []);
 
-        {/* If fetch not done yet present loading */}
-        if(state) {return <p>Loading List...</p>}
+        /* { If fetch not done yet present loading } */
+        if(state) {return "Loading Tickets"}
 
-        {/* If error in fetch present error */}
-        if(error != "") {return <p>Error: {error}</p>}
+        /* { If error in fetch present error } */
+        if(error != "") {return "Error: ${error}"}
 
         let ticketArr = Object.values(tickets);
         ticketList = ticketArr;
-        return (
-            <table>
-            <tr>
-                <th>Title</th>
-                <th>Type</th>
-                <th>Priority</th>
-            </tr>
-            {ticketList.map((ticket) => (
-            <><tr><th>{ticket.title}</th><th>{ticket.type}</th><th>{ticket.priority}</th></tr></>
-            ))}
-            </table>
-            );
-    }
 
-    /**
-     * Updates the displayed list of tickets depending on the user input of the search bar.
-     * @param str The string input of the user in the search bar
-     */
-    function updateList(str: any){
-        filteredList = ticketList.filter(ticket => ticket.title.toLowerCase().includes(str.toString().toLowerCase()));
         const list = document.getElementById("List");
-        const table = document.createElement('table');
+        let width = list?.offsetWidth;
 
-        let row = document.createElement('tr');
-        let title = document.createElement('th');
-        let type = document.createElement('th');
-        let priority = document.createElement('th');
-        title.textContent = "Title";
-        type.textContent = "Type";
-        priority.textContent = "Priority"
-
-        row.appendChild(title);
-        row.appendChild(type);
-        row.appendChild(priority);
-
-        table.appendChild(row);
-
-        if(filteredList.length == 0 && list != null){
-            const notFound = document.createElement('p');
-            notFound.textContent = "No tickets found";
-            list.innerHTML = "";
-            list.append(notFound);
-            
-        } else if (list != null){
-            list.innerHTML = "";
-            filteredList.forEach (ticket =>             
-            {
-            row = document.createElement('tr');
-            title = document.createElement('th');
-            type = document.createElement('th');
-            priority = document.createElement('th');
-
-            title.textContent = ticket.title;
-            type.textContent = ticket.type;
-            priority.textContent = ticket.priority;
-
-            row.appendChild(title);
-            row.appendChild(type);
-            row.appendChild(priority);
-
-            table.appendChild(row);
-            });
-            list.appendChild(table);
+        if(width == null){
+            width = 130;
         }
 
+        /* { Some code below used from : https://mui.com/material-ui/react-table/ } */
+
+        const columns = [
+        { field: 'id', headerName: 'ID', width: 70},
+        { field: 'title', headerName: 'Title', width: (width-75)/5},
+        { field: 'type', headerName: 'Type', width: (width-75)/5},
+        { field: 'priority', headerName: 'Priority', width: (width-75)/5},
+        { field: 'endUser', headerName: 'End User', width: (width-75)/5},
+        { field: 'category', headerName: 'Category', width: (width-75)/5}
+        ];
+
+        const rows = ticketList;
+        const paginationModel = { page: 0, pageSize: 5};
+
+        try {
+            return (
+                <Paper sx={{ height: 400, width: '100%', textAlign: "center", alignContent:"center"}}>
+                    <DataGrid
+                        rows={rows}
+                        columns={columns}
+                        initialState={{ pagination: { paginationModel } }}
+                        pageSizeOptions={[5, 10]}
+                        sx={{ border: 0 }}
+                        disableRowSelectionOnClick
+                        text-align="center"
+                    />
+                </Paper>
+            )
+        } catch (error) {
+            return <p>Error has occurred</p>
+        }
 
     }
 
@@ -119,26 +93,18 @@ export default function TicketList() {
     let display = getList();
 
     return (
-        <div>
-            <div>
-                <h1 className="text-3xl text-black">Ticket List</h1>
-                
-                    {/* Search Bar */}
-                    <TextField
-                        id="search"
-                        variant="outlined"
-                        fullWidth
-                        label="Search"
-                        onChange={(e: any) => updateList(e)}
-                    />
+        <div className="flex flex-col min-w-screen min-h-screen items-center bg-purple-100 p-6">
+            <div className="self-center items-center w-5/6 items-center rounded-2xl bg-white m-6 p-6">
 
-                    {/* Div to hold list of tickets */}
-                    <div id="List" data-testid="List">
-                       {display}
-                    </div>
+                <h1 className="space-y-2 text-center text-3xl text-black">Ticket List</h1>
+                <div id="List" data-testid="List" className="self-auto items-center text-center py-6">
+                    {display}
+                </div>
 
-                    {/* Back to hub */}
-                    <NavButton to="/hub" label="Go to the main hub" />
+                {/* Back to hub */}
+                <div className="self-auto text-center">
+                    <NavButton to="/hub" label="Go to the main hub"/>
+                </div>
             </div>
         </div>
     );

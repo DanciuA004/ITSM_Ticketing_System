@@ -99,12 +99,13 @@ public class TicketController {
 			List<Ticket> all = ticketRepository.findAll();
 			ObjectMapper mapper = new ObjectMapper();
 			String response = null;
+			
 			try {
 				response = mapper.writeValueAsString(all);
 			} catch (JsonProcessingException e) {
 				e.printStackTrace();
 			}
-			System.out.println(response);
+
 			if(response == null){
 				return (ResponseEntity<?>) ResponseEntity.status(500);
 			} else {
