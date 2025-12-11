@@ -5,11 +5,16 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 import org.apache.catalina.connector.Response;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -92,8 +97,20 @@ public class TicketController {
 
 		if (email == null && title == null) {
 			List<Ticket> all = ticketRepository.findAll();
+			ObjectMapper mapper = new ObjectMapper();
+			String response = null;
+			
+			try {
+				response = mapper.writeValueAsString(all);
+			} catch (JsonProcessingException e) {
+				e.printStackTrace();
+			}
 
-			return ResponseEntity.ok(Map.of("tickets", all));
+			if(response == null){
+				return (ResponseEntity<?>) ResponseEntity.status(500);
+			} else {
+				return ResponseEntity.ok(all);
+			}
 		}
 
 		if (email != null && title == null) {
