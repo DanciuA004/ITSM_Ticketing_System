@@ -10,16 +10,30 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Backend API controller for fetching user data from the database for Login/Registration.
+ */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
 	private final UserRepository userRepository;
 
+	/**
+	 * Constructor initialises the UserRepository datasource to send queries to.
+	 * 
+	 * @param userRepository The datasource holding the users table
+	 */
 	public AuthController(UserRepository userRepository) {
 		this.userRepository = userRepository;
 	}
 
+	/**
+	 * Post mapping response for when a user attempts Login.
+	 * 
+	 * @param req The request body from the frontend holding the users data, compiled from user input
+	 * @return Error message if a required field is not filled or login unsuccessful, else an OK response if login successful
+	 */
 	@PostMapping("/login")
 	public ResponseEntity<?> login(@RequestBody LoginRequest req) {
 
@@ -48,6 +62,12 @@ public class AuthController {
 		return ResponseEntity.ok(Map.of("message", "Login successful", "user", user, "token", token));
 	}
 
+	/**
+	 * Post mapping response for when a user attempts Registration.
+	 * 
+	 * @param req The request body from the frontend holding the users data, compiled from user input
+	 * @return Error message if a required field is not filled or confirmation of password does not match, else an OK response if Registration successful
+	 */
 	@PostMapping("/register")
 	public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
 

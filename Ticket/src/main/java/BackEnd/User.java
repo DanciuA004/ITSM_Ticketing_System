@@ -19,6 +19,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
+/**
+ * User Entity Class, outlining the attributes of a user and their mapping to the columns in the database.
+ */
 @Entity
 @Table(name = "users", schema = "users")
 public class User implements UserDetails {

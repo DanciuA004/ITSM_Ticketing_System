@@ -19,7 +19,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
+/**
+ * Backend API controller for fetching ticket data from the database.
+ */
 @RestController
 @RequestMapping("/api/tickets")
 public class TicketController {
@@ -31,10 +33,21 @@ public class TicketController {
             Pattern.compile("[^@\\s]+@[^@\\s]+\\.[^@\\s]+", Pattern.CASE_INSENSITIVE);
 
 
+	/**
+	 * Constructor initialises the TicketRepository datasource to send queries to.
+	 * 
+	 * @param ticketRepository The datasource holding the tickets table
+	 */
 	public TicketController(TicketRepository ticketRepository) {
 		this.ticketRepository = ticketRepository;
 	}
 
+	/**
+	 * Post mapping response for when a user submits a new ticket.
+	 * 
+	 * @param req The request body from the frontend holding the tickets data, compiled from user input
+	 * @return Error message if a required field is not filled, else an OK response if ticket saved in DB successfully
+	 */
 	@PostMapping
 	public ResponseEntity<?> createTicket(@RequestBody TicketCreateRequest req) {
 
@@ -84,6 +97,13 @@ public class TicketController {
 		return ResponseEntity.ok(Map.of("ticket", saved));
 	}
 
+	/**
+	 * Get mapping response when querying for a ticket by ID.
+	 * 
+	 * @param id ID of the ticket to query for
+	 * @return OK response with ticket data if found, else a ticket not found message
+	 */
+	// this method is not used in release-1.0
 	@GetMapping("/{id}")
 	public ResponseEntity<?> getTicketById(@PathVariable("id") Integer id) {
 
@@ -91,10 +111,18 @@ public class TicketController {
 			.orElseGet(() -> ResponseEntity.status(404).body(Map.of("message", "Ticket not found.")));
 	}
 	
+	/**
+	 * Get mapping response when querying for a list of tickets.
+	 * 
+	 * @param email Not required. Used to query for tickets with this email
+	 * @param title Not required. Used to query for tickets with this title
+	 * @return List of tickets found by the query to DB using none, one or both parameters
+	 */
 	@GetMapping
 	public ResponseEntity<?> searchTickets(@RequestParam(name = "email", required = false) String email,
 		@RequestParam(name = "title", required = false) String title) {
 
+		// In release-1.0 this is the only method used
 		if (email == null && title == null) {
 			List<Ticket> all = ticketRepository.findAll();
 			ObjectMapper mapper = new ObjectMapper();

@@ -7,6 +7,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Column;
 
+/**
+ * Roles Entity Class, outlining the attributes of a role and their mapping to the columns in the database.
+ */
 @Entity
 @Table(name = "roles", schema = "roles")
 public class RolesEntity {

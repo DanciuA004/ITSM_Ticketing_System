@@ -1,5 +1,8 @@
 package BackEnd;
 
+/**
+ * Enum class outlining types of tickets.
+ */
 public enum Type {
     INCIDENT,
     REQUEST;
