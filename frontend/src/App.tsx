@@ -64,7 +64,7 @@ export default function App() {
                     path="/tickets/list"
                     element={
                         authed ? (
-                            <TicketList/>
+                            <TicketList />
                         ) : (
                             <Navigate to="/auth" replace />
                         )
